@@ -187,6 +187,16 @@
       "label": "clean",
       "mode": "text",
       "glossary": "glossary.md"
+    },
+    {
+      "file": "slop-uniformity-01.html",
+      "label": "slop",
+      "mode": "ui"
+    },
+    {
+      "file": "clean-uniformity-01.html",
+      "label": "clean",
+      "mode": "ui"
     }
   ]
 }

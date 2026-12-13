@@ -1229,6 +1229,54 @@ def ui_scan(text, design_md_text=None):
         findings.append({"rule": "physical-direction", "line": 0,
                          "evidence": f"{physical} physical left/right properties, "
                                      "no logical properties (check: RTL mirroring)"})
+    # Uniformity: legal values repeated with no decision.
+    # Three-track grids holding different kinds of things,
+    # copy clipped so boxes match, and elevation declared
+    # twice (hairline border under a soft shadow) are the
+    # source-visible members; rhythm, crop, accent coverage,
+    # and entrance triples need the rendered pass.
+    three_col = len(re.findall(
+        r"grid-template-columns\s*:\s*(?:repeat\(\s*3\s*,|"
+        r"(?:1fr\s+){2}1fr\b|(?:minmax\([^)]*\)\s+){2}minmax\()",
+        text)) + len(re.findall(r"\bgrid-cols-3\b", text))
+    stats["three_column_grids"] = three_col
+    if three_col >= 2 and not waived("three-column-reflex", 0):
+        findings.append({"rule": "three-column-reflex", "line": 0,
+                         "evidence": f"{three_col} grids resolve to exactly "
+                                     "three tracks (check: different kinds "
+                                     "of things forced into one shape)"})
+    clamps = len(re.findall(
+        r"-webkit-line-clamp\s*:|line-clamp\s*:|"
+        r"text-overflow\s*:\s*ellipsis|\bline-clamp-\d+\b|\btruncate\b",
+        text))
+    stats["truncation_rules"] = clamps
+    if clamps >= 3 and not waived("truncated-to-fit", 0):
+        findings.append({"rule": "truncated-to-fit", "line": 0,
+                         "evidence": f"{clamps} clamp/ellipsis rules clipping "
+                                     "written copy (check: content hidden "
+                                     "so boxes match)"})
+    ghosts = 0
+    for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", text):
+        body = m.group(2)
+        border = re.search(
+            r"border(?:-width)?\s*:\s*(?:thin|1(?:\.0+)?px)\b", body)
+        shadow = re.search(r"box-shadow\s*:\s*([^;}]+)", body)
+        if not border or not shadow or "none" in shadow.group(1):
+            continue
+        lengths = [abs(float(x)) for x in
+                   re.findall(r"(?<![\w.])(-?[\d.]+)(?:px)?(?=[\s,]|$)",
+                              shadow.group(1).split("rgba")[0]
+                              .split("rgb")[0].split("#")[0])]
+        if len(lengths) >= 3 and lengths[2] >= 12:
+            ghosts += 1
+            line = text.count("\n", 0, m.start(2) + border.start()) + 1
+            if not waived("ghost-card", line):
+                findings.append({
+                    "rule": "ghost-card", "line": line,
+                    "evidence": "hairline border under a "
+                                f"{lengths[2]:g}px-blur shadow; elevation "
+                                "declared twice"})
+    stats["ghost_cards"] = ghosts
     stale = [w for w in waivers if not w["used"]]
     return {"findings": findings, "stats": stats, "stale_waivers": stale,
             "contrast_pairs": pairs,
@@ -2130,7 +2178,7 @@ def export_rules():
     """
     pack = {
         "schema": "anti-ai-slop-rules/1",
-        "version": "1.21.1",
+        "version": "1.22.0",
         "code_checks": {"mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately", "findings": [{"rule": "code-peak-complexity", "threshold": "peak function complexity 20 or more"}, {"rule": "code-entrypoint-accumulation", "threshold": "main holds the peak at 20 or more"}, {"rule": "code-complexity-cluster", "threshold": "three or more functions at 20 or more"}], "ratio_rule": "complexity-share ratios dilute when trivial helpers are added and jump at the threshold line; absolutes (peak, counts at 10 and 20, entrypoint) decide, the ratio rides beside them", "basis": "SlopCodeBench dissection 2026: erosion ratio fell 0.82 to 0.49 while peak complexity climbed 18 to 32 with no function split; iterative runs write 20-30% more code at 2x cost, concentrating complexity in the entrypoint"},
         "structural_checks": {"basis": "register-controlled measurement 2026, 10 generated landing pages vs 8 pre-LLM human texts: labeled bullets 53-100% of bullets vs 0-11%, exactly-three lists 6.3-15.9 vs 0-2.0 per 1000 words, longest-run flow 0.19-0.41 vs 0.49-0.73 pooled percentile; 18 documents, demonstration not validation", "metrics": ["labeled_bullet_share with denominator", "fragment_sentence_share", "mean_longest_run_words", "sentences_clearing_10w_run_share", "comma_couplet_headings", "imperative_headings", "opening_identity_stated"], "rule": "shares require absolute counts beside density; under 4 bullets or 6 sentences no signal; first-person and lexical-diversity gaps collapsed under a register-matched baseline, so baselines stay adversarial"},
         "glossary_checks": {"mode": "--glossary GLOSSARY.md; lines of the form - canonical: competing, competing (table rows parse too)", "rule": "one concept keeps one canonical name across docs, comments, strings, and commit messages; competing hits gate because the glossary is the owner rule; a competing term with a real distinction gets its own entry, never a forced rename; quoted text and code stay exempt spans", "sarif_rule": "glossary-competing-term"},
@@ -2181,7 +2229,12 @@ def export_rules():
                     "colon_cues": ZH_COLON_CUES,
                     "reversed_never_flag": ["metaphor frequency", "rhetorical questions", "sentence-length uniformity"]},
         "ui": {"stock_accents": STOCK_ACCENTS,
-               "checks": [{"pattern": p, "label": l} for p, l in UI_CHECKS]},
+               "checks": [{"pattern": p, "label": l} for p, l in UI_CHECKS],
+               "uniformity_checks": [
+                   {"rule": "three-column-reflex", "threshold": "two or more grids resolving to exactly three tracks"},
+                   {"rule": "truncated-to-fit", "threshold": "three or more clamp/ellipsis rules"},
+                   {"rule": "ghost-card", "threshold": "hairline border under a shadow of 12px blur or more in one rule"}],
+               "uniformity_rule": "legal values repeated with no decision are the tell; concentration counts decide, and rhythm, crop, accent coverage, and entrance triples need the rendered pass"},
         "artifact_patterns": [{"pattern": p, "kind": k} for p, k in ARTIFACT_PATTERNS],
     }
     print(json.dumps(pack, indent=2, ensure_ascii=False))

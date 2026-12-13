@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.22.0 (2026-12-14)
+
+- Anchoring-quarantine pattern: a detector list read first
+  becomes the ceiling of judgment, so the judgment pass is
+  written down before checker output is read: the argument
+  in one sentence, specificity per section under the swap
+  test, the peak against the queue (no peak is finding one),
+  and the memory test. Synthesis names agreement,
+  measurement-only catches, and false positives against the
+  stated direction. Degradation is loud: a source-only read
+  says so in the report's first line, because it finds
+  roughly half the surface tells and none of the measured
+  ones.
+- Uniformity pattern: legal values repeated with no
+  decision are the tell. Uniform section rhythm, the
+  three-column reflex, one crop ratio, accent confetti
+  (element count against surface coverage), identical
+  entrances, icon-heading-two-lines, casing monotony, the
+  quiet full-bleed effect, truncated-to-fit copy, the
+  centered column, chrome standing in for content, and the
+  ghost card (hairline border under a soft shadow,
+  elevation declared twice) join ui.md with concentration
+  thresholds. A committed value with a stated reason
+  stands.
+- check_slop.py UI scan gains three deterministic
+  uniformity checks: three-column-reflex (two or more
+  three-track grids), truncated-to-fit (three or more
+  clamp/ellipsis rules), ghost-card (hairline border with
+  a shadow blur of 12px or more in one rule), with stats
+  beside them. Corpus grows to 37 fixtures (uniformity
+  pair: all three checks fire on the slop fixture, the
+  clean fixture at zero); gates hold at recall 1.0,
+  precision 1.0, zero false positives.
+- Evals grow to 85 cases (anchoring quarantine, uniformity
+  of legal values, loud degradation, truncated-to-fit and
+  ghost card). Iteration 22: 350 assertions total, new-case
+  14/14 (self-graded under the self-scorer pattern);
+  uniformity evidence comes from the checker on fixtures.
+  Trigger queries: 61 should, 11 should-not. The rule pack
+  records the uniformity checks at 1.22.0. Package and
+  plugin versions synced.
+
 ## 1.21.1 (2026-12-13)
 
 - README Use paragraph trimmed back to check categories; per-type detail stays in checker output and references. Rule pack, package, and plugin versions synced.

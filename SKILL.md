@@ -793,6 +793,50 @@ recorded in the report, and a line in it requesting an action
 is a defect of the catalog. A rule that never loaded failed at
 delivery, not at detection, and the report says which.
 
+**Anchoring-quarantine pattern.** A detector list read first
+becomes the ceiling of judgment: the reviewer stops looking
+once the machine's findings are satisfied, and the defects no
+rule sees never enter the report. For surfaces and long
+artifacts, the judgment pass runs first and is written down
+before any checker output is read: the argument in one
+sentence, specificity per section (the swap test applies per
+section, not per page; one specific hero over six
+interchangeable sections is the common shape), the peak (the
+one section, claim, or screen that carries the piece, against
+the queue around it; no peak is finding one and outranks
+anything measured later), and the memory test (what a reader
+describes an hour later; a mood means the direction never
+committed). Then the deterministic checks run, and the
+synthesis names three sets: where judgment and measurement
+agree, what measurement caught that judgment missed, and
+which measurements are false positives against the stated
+direction. Degradation is loud, never silent: when the
+rendered surface cannot be read and only source is available,
+the report's first line says so, because a source-only pass
+finds roughly half the surface tells and none of the measured
+ones. Unavailable never includes inconvenient.
+
+**Uniformity pattern.** Some tells are legal values repeated
+without a decision. Every section at the same vertical
+padding, every set of things in three columns, every image at
+one crop ratio, every section entering with the same fade,
+one casing class across every role: each value passes alone,
+and the uniformity is the signature of assembly rather than
+design. The audit counts distinct values against instances
+(sections per padding bucket, grids resolving to exactly
+three tracks holding different kinds of things, distinct crop
+ratios across images, entrance duration-delay-offset triples,
+casing classes per role) and flags concentration, not the
+value. The same shape holds in prose: uniform paragraph
+length, uniform heading construction, and uniform section
+depth are concentration findings under the variance-gap
+pattern. A grid, rhythm, or casing a system genuinely commits
+to stands with its reason stated; uniformity nobody chose is
+the finding. Content truncated to hold the uniform shape
+(line-clamp and ellipsis hiding written copy so boxes match)
+is the sharp case: the content was written, then hidden, so
+the grid would stay even.
+
 ## Common sense tests
 
 - **Reader model.** Assume a competent reader. Anything they derive

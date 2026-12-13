@@ -1,6 +1,6 @@
 {
   "schema": "anti-ai-slop-rules/1",
-  "version": "1.21.1",
+  "version": "1.22.0",
   "code_checks": {
     "mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately",
     "findings": [
@@ -693,7 +693,22 @@
         "pattern": "(?:no thanks,? i (?:hate|don't want|do not want)|i hate (?:saving|money|discounts)|no,? i (?:prefer to pay|don't like saving))",
         "label": "confirmshaming opt-out (dark pattern)"
       }
-    ]
+    ],
+    "uniformity_checks": [
+      {
+        "rule": "three-column-reflex",
+        "threshold": "two or more grids resolving to exactly three tracks"
+      },
+      {
+        "rule": "truncated-to-fit",
+        "threshold": "three or more clamp/ellipsis rules"
+      },
+      {
+        "rule": "ghost-card",
+        "threshold": "hairline border under a shadow of 12px blur or more in one rule"
+      }
+    ],
+    "uniformity_rule": "legal values repeated with no decision are the tell; concentration counts decide, and rhythm, crop, accent coverage, and entrance triples need the rendered pass"
   },
   "artifact_patterns": [
     {

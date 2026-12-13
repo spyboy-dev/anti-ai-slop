@@ -72,6 +72,8 @@
     "This paper reads compressed and noun-heavy, loosen it",
     "Our docs call it a workspace, a project, and a space in different places, enforce one term",
     "Pooled stats say agent PRs skip tests, check whether that holds within each repo",
-    "Make the anti-slop rules apply to every reply, not only when the skill loads"
+    "Make the anti-slop rules apply to every reply, not only when the skill loads",
+    "This page looks assembled rather than designed, audit it",
+    "Every section looks the same, what is wrong with this layout?"
   ]
 }

@@ -354,3 +354,58 @@ charts do not. A cluster of physical properties with no
 logical property anywhere is the finding; the checker
 counts both. One physical property with a stated reason
 (a chart axis, a media timeline) stands.
+
+## Uniformity and the judgment pass
+
+The judgment pass runs before the scanner, written down
+first: the page's argument in one sentence from the render
+alone, one product-specific sentence per section under the
+swap test, the peak section against the queue, and what a
+visitor describes an hour later. Scanner output read first
+caps the review at what rules can see. If the page cannot
+be rendered, the report opens by saying the read is
+source-only; roughly half these tells and none of the
+measured ones are visible in source.
+
+Uniformity tells, each a legal value with no decision
+behind its repetition:
+
+- **Uniform section rhythm:** four or more sections, 70% or
+  more sharing one block-padding bucket. The page has a
+  queue, no emphasis.
+- **Three-column reflex:** two or more grids resolving to
+  exactly three tracks while holding different kinds of
+  things. The checker counts three-track grids in source.
+- **One crop ratio:** six or more images in two or fewer
+  distinct aspect ratios; nothing is featured.
+- **Accent confetti:** the accent on fifteen or more
+  elements covering under 5% of the surface. Count without
+  coverage means the accent stopped meaning anything; a
+  committed color strategy covers a large share or stays
+  rare and load-bearing.
+- **Identical entrances:** four or more sections sharing
+  one duration, delay, and offset triple.
+- **Icon, heading, two lines** as the answer to every
+  group: three or more instances of the feature-card shape.
+- **Casing monotony:** one casing class (sentence, title,
+  upper) across headings, buttons, and nav, so hierarchy is
+  carried by size alone.
+- **Quiet full-bleed effect:** a canvas or effect covering
+  most of the viewport whose removal changes almost no
+  pixels. Bound it to a region at full strength or cut it
+  and take the bytes back.
+- **Truncated to fit:** three or more elements clipping
+  written copy with line-clamp or ellipsis so card heights
+  match. The checker counts clamp and ellipsis rules. Real
+  truncation with a stated reason (a table cell, a filename)
+  stands.
+- **Centered column everywhere:** every section symmetric
+  in the same band at desktop width; the desktop layout is
+  the mobile layout with more air.
+- **Chrome standing in for content:** sparklines, progress
+  rings, and stat cards with no data source behind them.
+  Two or more, verified by eye; real charts are exempt.
+- **Ghost card:** a 1px border under a soft shadow of 12px
+  blur or more declares elevation twice. One of the two
+  carries the surface; the checker flags rules carrying
+  both.
