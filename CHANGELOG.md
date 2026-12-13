@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.18.0 (2026-12-13)
+
+- Edit-trajectory pattern: generation and editing move
+  lexical statistics in opposite directions (GEN
+  benchmark, EMNLP 2026: 45,000 generated and 273,420
+  model-edited texts, five domains; generation raises
+  entropy and lexical diversity jointly, editing drops
+  entropy and collapses lexical density). Applying
+  generation tells to edited text inverts the evidence.
+  check_slop.py --source now reports entropy and
+  lexical-density deltas; a rewrite moving both down
+  applied the editing centroid, and restoring the
+  author's content-word rate outranks polishing what
+  remains. Direction is the finding, never authorship
+  proof.
+- Zipf exponent joins the length-stable lexical pair:
+  slope of the document's own rank-frequency table, no
+  external frequency data, reported with fit r2 only at
+  200 words and 50 types or more. Natural text sits
+  near an exponent of 1; under the floor the rank table
+  is hapax noise and the measure is not applied.
+  Diagnostic under the measured-evidence pattern, like
+  MTLD and moving-average TTR.
+- Evals grow to 69 cases (edit-trajectory density
+  collapse, generation-versus-editing tells, Zipf short
+  sample, Zipf with fit). Iteration 18: 297 assertions
+  total, new-case 12/12 (self-graded under the
+  self-scorer pattern); trajectory and Zipf evidence
+  comes from the checker on text. Corpus holds at 29
+  fixtures, recall 1.0, precision 1.0, zero false
+  positives. Trigger queries: 52 should, 11 should-not.
+  The rule pack records the trajectory and Zipf checks
+  at 1.18.0. Package and plugin versions synced.
+
 ## 1.17.0 (2026-12-12)
 
 - Technical-span pattern: fenced and inline code, URLs,

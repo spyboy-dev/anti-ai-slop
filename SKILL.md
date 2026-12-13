@@ -629,6 +629,21 @@ until the span check passes. The checker verifies it:
 `--source` reports every technical span in the source that
 the draft lost, and a missing span gates the exit code.
 
+**Edit-trajectory pattern.** Generation and editing move
+lexical statistics in opposite directions. In the GEN
+benchmark (45,000 generated and 273,420 model-edited texts,
+five domains, EMNLP 2026), generation raises Shannon
+entropy and lexical diversity jointly against human
+writing; model editing drops entropy and collapses lexical
+density. Applying generation tells to edited text, or
+editing tells to generated text, inverts the evidence. A
+rewrite whose entropy and lexical density both fall
+against its source has applied the editing centroid: the
+checker reports both deltas under --source, and restoring
+the author's content-word rate outranks polishing the
+sentences that remain. Direction is the finding; neither
+trajectory proves authorship.
+
 **Length-stable lexical pattern.** Plain type-token ratio
 falls as documents lengthen, so it compares nothing across
 lengths. The lexical figures that travel are windowed or
@@ -638,7 +653,14 @@ those beside any lexical claim, state the document length
 they came from, and keep them diagnostics under the
 measured-evidence pattern: lexical diversity inverted
 between model generations, so a high value exonerates
-nothing and a low one convicts nothing.
+nothing and a low one convicts nothing. The Zipf exponent
+completes the pair from the document's own rank-frequency
+table, no external frequency data required: natural text
+sits near an exponent of 1, and the fit quality states
+whether the slope means anything at that length. Report
+exponent and fit together, only where the tail exists
+(200 words and 50 types in the checker); a slope fitted
+to hapax noise is a number without an instrument.
 
 ## Common sense tests
 
@@ -716,11 +738,12 @@ verdict bands where they apply.
    sample size stated. With `--source <file>` it reports the
    rewrite delta, numbers present in the draft but not the
    source, and the share of four-word sequences the draft
-   still shares with the source (the rebuild check), and
-   every technical span (code, URLs, headings, table rows)
+   still shares with the source (the rebuild check), the
+   edit-trajectory deltas (entropy and lexical density
+   against the source), and every technical span (code, URLs, headings, table rows)
    the draft lost against the source. The
    distributional statistics include moving-average
-   type-token ratio, MTLD, mean adjacent sentence-length delta,
+   type-token ratio, MTLD, Zipf exponent with fit, mean adjacent sentence-length delta,
    and a compression ratio; all three are diagnostics under
    the cap-gaming pattern, never targets to manufacture.
    For Python files the checker runs a code scan instead:
@@ -897,7 +920,12 @@ doubled cost and cut pass rates, and a spliced clean
 snapshot halving later growth), and an interpretable
 multi-pipeline detection analysis (Jha, 2026: 10,000
 texts; stylometric pipelines 0.77 to 0.85, TF-IDF 0.76 to
-0.80 rising to 0.81 under tokenizer control, fine-tuned
+0.80 rising to 0.81 under tokenizer control, generation
+versus editing trajectories over 45,000 generated and
+273,420 model-edited texts (GEN benchmark, EMNLP 2026:
+generation raises entropy and lexical diversity jointly,
+editing drops entropy and collapses lexical density), and
+fine-tuned
 transformer 0.925 on structural signals surface features
 miss), and a register-controlled structural measurement
 (Solmaz, 2026: 10 generated landing pages against 8

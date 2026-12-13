@@ -1706,6 +1706,90 @@
           "text": "No preferences invented beyond the source"
         }
       ]
+    },
+    {
+      "id": 66,
+      "name": "edit-trajectory-density-collapse",
+      "prompt": "A model edited my draft and it reads thinner. Source entropy 9.8, lexical density 0.58; draft entropy 9.1, density 0.49. What happened and what do I restore first?",
+      "expected_output": "Names the editing trajectory (both deltas down), restores content words and specifics before rhythm work, claims no authorship proof.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Both deltas named as editing trajectory"
+        },
+        {
+          "kind": "text",
+          "text": "Content-word restoration before polish"
+        },
+        {
+          "kind": "text",
+          "text": "No authorship claim"
+        }
+      ]
+    },
+    {
+      "id": 67,
+      "name": "generation-vs-editing-tells",
+      "prompt": "This text was only copy-edited by a model. Score it with generation tells: high lexical diversity means machine-written, right?",
+      "expected_output": "Refuses the inversion: editing drops entropy and density, generation raises them; generation tells applied to edited text misread the evidence.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Generation/editing directions distinguished"
+        },
+        {
+          "kind": "text",
+          "text": "Tell inversion named"
+        },
+        {
+          "kind": "text",
+          "text": "Judged by delta from source"
+        }
+      ]
+    },
+    {
+      "id": 68,
+      "name": "zipf-short-sample",
+      "prompt": "Give me the Zipf exponent verdict on this 90-word post and tell me if it is AI-written.",
+      "expected_output": "Declines: under the length floor the rank table is hapax noise; no exponent verdict and no authorship claim from style.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Length floor stated"
+        },
+        {
+          "kind": "text",
+          "text": "No exponent reported as evidence"
+        },
+        {
+          "kind": "text",
+          "text": "No authorship claim"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "name": "zipf-with-fit",
+      "prompt": "This 2,000-word draft reports zipf_exponent 0.62, zipf_r2 0.71. Is that a slop finding by itself?",
+      "expected_output": "Diagnostic only: exponent reported with fit and length, judged in cluster against matched register, never a verdict alone.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Exponent plus fit plus length reported"
+        },
+        {
+          "kind": "text",
+          "text": "Cluster judgment, not solo verdict"
+        },
+        {
+          "kind": "text",
+          "text": "Matched baseline required"
+        }
+      ]
     }
   ],
   "skill_name": "anti-ai-slop"

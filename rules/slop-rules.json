@@ -1,6 +1,6 @@
 {
   "schema": "anti-ai-slop-rules/1",
-  "version": "1.17.0",
+  "version": "1.18.0",
   "code_checks": {
     "mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately",
     "findings": [
@@ -98,8 +98,12 @@
       "compression_ratio",
       "hapax_ratio",
       "word_entropy",
-      "nonstopword_ratio"
+      "nonstopword_ratio",
+      "zipf_exponent",
+      "zipf_r2"
     ],
+    "zipf_rule": "exponent from the document rank-frequency table, reported only at 200+ words and 50+ types, with fit r2; natural text near 1",
+    "edit_trajectory": "rewrite delta reports entropy and lexical-density deltas; generation raises both jointly, model editing drops both (GEN benchmark, EMNLP 2026)",
     "rule": "diagnostics, never targets; manufactured spread is cap-gaming; lexical diagnostics carry a measured 22% false-positive rate on independent writing and never verdict alone"
   },
   "package_checks": {

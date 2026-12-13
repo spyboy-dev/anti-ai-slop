@@ -939,6 +939,21 @@ the patterns below judge what the conventions carry.
   collapsed against selling READMEs. Report the baseline
   set with every rate.
 
+## Edit trajectory
+
+- **Entropy and density direction.** Model editing drops
+  word entropy and lexical density against the source;
+  model generation raises both against human writing (GEN
+  benchmark, EMNLP 2026). Judge a rewrite by which way
+  both moved, not by either level alone.
+- **Density collapse.** Content words thinning while
+  function-word scaffolding holds means the edit kept the
+  frame and lost the material. Restore the author's
+  specific nouns and verbs before any rhythm pass.
+- **Zipf fit.** Report the exponent with its fit and the
+  document length. Under 200 words the rank table is
+  hapax noise; say the measure was not applied.
+
 ## Cross-language habits
 
 Four habits measured in all seven languages of the 2026
