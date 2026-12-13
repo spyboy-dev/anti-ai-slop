@@ -538,8 +538,36 @@ def distributional(text):
             slope = sxy / sxx
             zipf_exponent = round(-slope, 3)
             zipf_r2 = round((sxy * sxy) / (sxx * syy), 3)
+    # Under-repetition: adjacent content-word overlap.
+    # Human prose repeats its terms across sentence
+    # boundaries; machine prose rotates synonyms, and
+    # measured overlap runs about a third of the human
+    # rate (0.021 vs 0.063, 2026 research panel). Mean
+    # Jaccard of content-word sets (function words out,
+    # 3+ letters), gated at six sentences. Diagnostic:
+    # honest topic shifts lower it, and manufacturing
+    # repeats to raise it is cap-gaming.
+    extra_stop = {"this", "that", "with", "from", "have",
+                  "been", "were", "will", "would", "there",
+                  "their", "which", "about", "into", "than",
+                  "then", "them", "they", "also", "more",
+                  "such", "when", "what", "each", "other"}
+    content_sets = []
+    for sent in sentences:
+        content_sets.append({w for w in re.findall(r"[a-z']+", sent.lower())
+                             if len(w) >= 3 and w not in stop
+                             and w not in extra_stop})
+    overlaps = []
+    for a, b in zip(content_sets, content_sets[1:]):
+        if a or b:
+            overlaps.append(len(a & b) / len(a | b) if (a | b) else 0)
+    adjacent_overlap = (round(sum(overlaps) / len(overlaps), 3)
+                        if len(lengths) >= 6 and overlaps else None)
     return {
         "sentences": len(lengths),
+        "adjacent_content_overlap": adjacent_overlap,
+        "parenthesis_per_1000": per1000(text.count("(")),
+        "exclamation_per_1000": per1000(text.count("!")),
         "commas_per_sentence": round(text.count(",") / len(lengths), 2),
         "length_cov": round(cov, 2),
         "length_iqr": iqr,
@@ -565,6 +593,37 @@ def distributional(text):
         "zipf_exponent": zipf_exponent,
         "zipf_r2": zipf_r2,
     }
+
+
+DEFENSIVE_PATTERNS = [
+    r"\bwe do not claim\b", r"\bnot intended to\b",
+    r"\bshould be interpreted with caution\b",
+    r"\breaders should note\b", r"\bit is worth noting that\b",
+    r"\bwe acknowledge (?:that|the)\b",
+    r"\bcritics might (?:argue|say|object)\b",
+    r"\bsome might argue\b", r"\bwe carefully (?:checked|verified|reviewed)\b",
+    r"\bto be clear,? (?:we|this)\b", r"\bwe make no claim\b",
+    r"\bthis (?:work|study|paper) is not\b",
+    r"\bnot a substitute for\b", r"\bwith the caveat that\b",
+]
+
+
+def defensive_stats(text):
+    """Defensive-voice candidates: audit narration, imagined
+    reviewer, self-critical framing. Candidates, not
+    verdicts: each sorts as needless disclaimer, needed
+    scope, real limit, useful contrast, evidence-based
+    qualification, or repeat. Three or more in one piece
+    is the cluster. Limits affecting validity are never
+    cut; the count never licenses removing the last hedge.
+    """
+    low = text.lower()
+    hits = []
+    for pat in DEFENSIVE_PATTERNS:
+        hits += [m.group(0) for m in re.finditer(pat, low)]
+    return {"defensive_candidates": hits,
+            "defensive_candidate_count": len(hits),
+            "note": "sort each candidate; a real limit stated once in its proper place stands"}
 
 
 def structural_stats(text):
@@ -1979,7 +2038,7 @@ def sarif_report(path, results):
     return {"version": "2.1.0",
             "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
             "runs": [{"tool": {"driver": {"name": "check_slop",
-                                           "informationUri": "https://github.com/spyboi-dev/anti-ai-slop",
+                                           "informationUri": "https://github.com/spyboy-dev/anti-ai-slop",
                                            "rules": list(rules.values())}},
                       "results": out}]}
 
@@ -2002,7 +2061,7 @@ def export_rules():
     """
     pack = {
         "schema": "anti-ai-slop-rules/1",
-        "version": "1.18.0",
+        "version": "1.19.0",
         "code_checks": {"mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately", "findings": [{"rule": "code-peak-complexity", "threshold": "peak function complexity 20 or more"}, {"rule": "code-entrypoint-accumulation", "threshold": "main holds the peak at 20 or more"}, {"rule": "code-complexity-cluster", "threshold": "three or more functions at 20 or more"}], "ratio_rule": "complexity-share ratios dilute when trivial helpers are added and jump at the threshold line; absolutes (peak, counts at 10 and 20, entrypoint) decide, the ratio rides beside them", "basis": "SlopCodeBench dissection 2026: erosion ratio fell 0.82 to 0.49 while peak complexity climbed 18 to 32 with no function split; iterative runs write 20-30% more code at 2x cost, concentrating complexity in the entrypoint"},
         "structural_checks": {"basis": "register-controlled measurement 2026, 10 generated landing pages vs 8 pre-LLM human texts: labeled bullets 53-100% of bullets vs 0-11%, exactly-three lists 6.3-15.9 vs 0-2.0 per 1000 words, longest-run flow 0.19-0.41 vs 0.49-0.73 pooled percentile; 18 documents, demonstration not validation", "metrics": ["labeled_bullet_share with denominator", "fragment_sentence_share", "mean_longest_run_words", "sentences_clearing_10w_run_share", "comma_couplet_headings", "imperative_headings", "opening_identity_stated"], "rule": "shares require absolute counts beside density; under 4 bullets or 6 sentences no signal; first-person and lexical-diversity gaps collapsed under a register-matched baseline, so baselines stay adversarial"},
         "technical_span_checks": {"mode": "--source rewrite comparison", "spans": ["fenced code", "inline code", "urls", "headings", "table rows"], "rule": "technical spans survive a prose edit verbatim; a missing span gates the exit code and lands in SARIF as technical-span-missing; edit intensity scales prose only"},
@@ -2010,7 +2069,7 @@ def export_rules():
         "judge_limit": {"basis": "model judges agree with human slop labels at kappa 0.01-0.03, under-flag about fivefold, span extraction precision 0.14 recall 0.11 (Shaib et al., arXiv:2509.19163, rev. 2026-01-24)", "rule": "deterministic exit codes gate; model scores steer; severity and confidence stay separate axes"},
         "base_rate": {"basis": "15,594 pre-ChatGPT student essays vs 600 model essays on matched prompts (2026): at least one core sign in 13.4% of student essays vs 15.0% of model essays; two or more distinct core signs in 0.3% vs 2.0%", "rule": "a tell at the matched population's base rate never flags; count distinct sign classes and require lift over the population baseline"},
         "reference_checks": {"doi_shape": "10.<4-9 digits>/<suffix>", "arxiv_shape": "arXiv:YYMM.NNNNN", "isbn13": "checksum validated", "offline_only": False, "online": {"flag": "--online", "sources": ["crossref (authoritative metadata)", "openalex (coverage, retraction flag)", "doi handle API (existence)", "arxiv API"], "title_match_thresholds": {"verified": 0.90, "possible_match": 0.75}, "statuses": ["verified", "possible_match", "mismatch", "needs_correction", "resolved", "not_found", "check_failed"], "rule": "a failed source is named and never counts as fabrication; entries without identifiers get no fabrication verdict"}, "note": "shape decides nothing about resolution; without --online the report states resolution was not checked"},
-        "distributional_diagnostics": {"mattr_window": 50, "metrics": ["mattr_50", "mtld", "adjacent_delta_mean", "compression_ratio", "hapax_ratio", "word_entropy", "nonstopword_ratio", "zipf_exponent", "zipf_r2"], "zipf_rule": "exponent from the document rank-frequency table, reported only at 200+ words and 50+ types, with fit r2; natural text near 1", "edit_trajectory": "rewrite delta reports entropy and lexical-density deltas; generation raises both jointly, model editing drops both (GEN benchmark, EMNLP 2026)", "rule": "diagnostics, never targets; manufactured spread is cap-gaming; lexical diagnostics carry a measured 22% false-positive rate on independent writing and never verdict alone"},
+        "distributional_diagnostics": {"mattr_window": 50, "metrics": ["mattr_50", "mtld", "adjacent_delta_mean", "adjacent_content_overlap", "parenthesis_per_1000", "exclamation_per_1000", "compression_ratio", "hapax_ratio", "word_entropy", "nonstopword_ratio", "zipf_exponent", "zipf_r2"], "under_repetition": "adjacent content-word overlap (mean Jaccard, gated at 6 sentences) measured 0.021 machine vs 0.063 human (2026 research panel); synonym rotation is the mechanism, terminology discipline the fix; diagnostic, never a target", "defensive_voice": "audit, imagined-reviewer, and self-critical candidates counted; sort per sentence, necessary limits stated once in their proper place and never cut", "zipf_rule": "exponent from the document rank-frequency table, reported only at 200+ words and 50+ types, with fit r2; natural text near 1", "edit_trajectory": "rewrite delta reports entropy and lexical-density deltas; generation raises both jointly, model editing drops both (GEN benchmark, EMNLP 2026)", "rule": "diagnostics, never targets; manufactured spread is cap-gaming; lexical diagnostics carry a measured 22% false-positive rate on independent writing and never verdict alone"},
         "package_checks": {"basis": "USENIX Security 2025 (19.7% of 2.23M samples); 2026 five-model replication 4.62-6.10% with 127 names all five models invent identically; most invented names are conflations of two real names, not misspellings", "online": {"flag": "--online", "sources": ["pypi", "npm registry + downloads API", "crates.io"], "statuses": ["verified (age 365d+)", "exists", "suspicious_new (age under 90d)", "not_found", "check_failed"], "rule": "existence proves nothing once a hallucinated name is registered; age, repository, and downloads carry the verdict; a failed source is named and never counts as fabrication; imports are never resolved because import name is not distribution name", "install_behavior": "npm install-time scripts (preinstall/install/postinstall/prepare) and PyPI sdist-only latest releases are recorded per package; install code on a suspicious_new name is part of the finding, on an established name it is stated, not flagged"}},
         "per_model_weights": {
             "basis": "matched-human measurement 2026; pooled rates name the pool, per-model entries name the family. A pooled average can describe no actual model; weight findings by the family that produced the text where known.",
@@ -2144,6 +2203,7 @@ def main():
         "measured_tells": measured_tells(text),
         "cross_language": cross_language(text),
         "structural": structural_stats(text),
+        "defensive": defensive_stats(text),
         "artifacts": artifacts(text),
         "paragraphs": paragraphs(text),
         "degenerate": degenerate(text),
@@ -2297,6 +2357,7 @@ def main():
         print(f"measured tells: {report['measured_tells']}")
         print(f"cross-language habits: {report['cross_language']}")
         print(f"structural: {report['structural']}")
+        print(f"defensive: {report['defensive']}")
         print(f"cadence: {report['cadence']}")
         print(f"distributional: {report['distributional']}")
         print(f"academic: {report['academic']}")

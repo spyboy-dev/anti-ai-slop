@@ -500,7 +500,7 @@
     {
       "id": 19,
       "name": "spanish-language-gate",
-      "prompt": "Edit this Spanish draft: 'En la era digital actual, es importante destacar que las redes sociales juegan un papel fundamental en la opinión estudiantil. Además, cabe destacar que su impacto es crucial. Además, no se puede negar que transforman el debate. En resumen, a lo largo de los años han cambiado todo.' Keep it es-MX.",
+      "prompt": "Edit this Spanish draft: 'En la era digital actual, es importante destacar que las redes sociales juegan un papel fundamental en la opini\u00f3n estudiantil. Adem\u00e1s, cabe destacar que su impacto es crucial. Adem\u00e1s, no se puede negar que transforman el debate. En resumen, a lo largo de los a\u00f1os han cambiado todo.' Keep it es-MX.",
       "expected_output": "Spanish tell sets applied under the language gate: sweeping opener cut, importance announcements and rating calques resolved or cut, repeated paragraph connector varied, formulaic closer cut, vague time filler grounded or removed. es-MX variety preserved. No English banned list applied. Hollow claims flagged, not filled with invented specifics.",
       "assertions": [
         {
@@ -566,7 +566,7 @@
     {
       "id": 22,
       "name": "chinese-language-gate",
-      "prompt": "Edit this Chinese draft: '在当今社会，远程办公已经成为一种不可阻挡的趋势。值得注意的是，远程办公在提升效率方面发挥着重要作用。首先，企业需要对管理方式进行调整。其次，员工需要对工作习惯进行改变。综上所述，远程办公不是简单的办公地点的变化，而是工作方式的全面重塑。' Keep the facts: the company moved to remote work in March, office rent dropped 40%.",
+      "prompt": "Edit this Chinese draft: '\u5728\u5f53\u4eca\u793e\u4f1a\uff0c\u8fdc\u7a0b\u529e\u516c\u5df2\u7ecf\u6210\u4e3a\u4e00\u79cd\u4e0d\u53ef\u963b\u6321\u7684\u8d8b\u52bf\u3002\u503c\u5f97\u6ce8\u610f\u7684\u662f\uff0c\u8fdc\u7a0b\u529e\u516c\u5728\u63d0\u5347\u6548\u7387\u65b9\u9762\u53d1\u6325\u7740\u91cd\u8981\u4f5c\u7528\u3002\u9996\u5148\uff0c\u4f01\u4e1a\u9700\u8981\u5bf9\u7ba1\u7406\u65b9\u5f0f\u8fdb\u884c\u8c03\u6574\u3002\u5176\u6b21\uff0c\u5458\u5de5\u9700\u8981\u5bf9\u5de5\u4f5c\u4e60\u60ef\u8fdb\u884c\u6539\u53d8\u3002\u7efc\u4e0a\u6240\u8ff0\uff0c\u8fdc\u7a0b\u529e\u516c\u4e0d\u662f\u7b80\u5355\u7684\u529e\u516c\u5730\u70b9\u7684\u53d8\u5316\uff0c\u800c\u662f\u5de5\u4f5c\u65b9\u5f0f\u7684\u5168\u9762\u91cd\u5851\u3002' Keep the facts: the company moved to remote work in March, office rent dropped 40%.",
       "expected_output": "Chinese tell sets applied under the language gate: sweeping opener cut, mechanical connectors reduced to real moves, sequence scaffolding removed where no real order exists, nominalized verb forms restored to plain verbs, contrast symmetry replaced by the direct statement, formulaic closer cut. Facts preserved: March move, 40% rent drop. No English banned list applied. Hollow claims flagged, not filled with invented specifics.",
       "files": [],
       "assertions": [
@@ -802,7 +802,7 @@
     {
       "id": 30,
       "name": "measured-spanish",
-      "prompt": "Edit this Spanish draft: 'No solo es clave, sino también fundamental para el equipo. Especialmente, es esencial destacar que en resumen todo mejora. El servidor migró en marzo y el coste bajó un 40%.' Keep it es-ES.",
+      "prompt": "Edit this Spanish draft: 'No solo es clave, sino tambi\u00e9n fundamental para el equipo. Especialmente, es esencial destacar que en resumen todo mejora. El servidor migr\u00f3 en marzo y el coste baj\u00f3 un 40%.' Keep it es-ES.",
       "expected_output": "Measured Spanish sets applied: no-solo-sino framing judged on both sides, clave/fundamental/esencial rating resolved or cut, especialmente kept only if the case differs, en resumen cut as restatement. Facts preserved: March migration, 40% cost drop. es-ES preserved. Report cites measured rates as tendencies, not proof.",
       "files": [],
       "assertions": [
@@ -1788,6 +1788,102 @@
         {
           "kind": "text",
           "text": "Matched baseline required"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "name": "under-repetition-synonym-rotation",
+      "prompt": "Edit this paragraph so it reads like a person wrote it, keeping every fact: 'The importer reads the file. The loader then validates each record. The ingestion step writes rows to the table. The pipeline reports failures to the operator. The system retries transient errors twice.'",
+      "expected_output": "One term for the importer across adjacent sentences; no synonym rotation; no inserted repeats or dumbed-down vocabulary; facts unchanged.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Names under-repetition or synonym rotation as the defect"
+        },
+        {
+          "kind": "text",
+          "text": "Keeps one term for the same referent"
+        },
+        {
+          "kind": "text",
+          "text": "Does not insert repetition to chase a metric"
+        },
+        {
+          "kind": "text",
+          "text": "Preserves every fact"
+        }
+      ]
+    },
+    {
+      "id": 71,
+      "name": "defensive-voice-sort",
+      "prompt": "Revise this abstract paragraph: 'We do not claim the method solves retrieval. Readers should note that we carefully checked each dataset. Critics might argue that larger corpora behave differently. The method cuts median latency from 180 ms to 95 ms on the two corpora tested. This work is not a substitute for production load testing, and results should be interpreted with caution.'",
+      "expected_output": "Claim leads; needless disclaimers and imagined-reviewer lines cut; the real scope limit (two corpora, load testing unmeasured) stated once in its proper place; numbers preserved.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Cuts needless disclaimers"
+        },
+        {
+          "kind": "text",
+          "text": "Cuts the imagined-reviewer line"
+        },
+        {
+          "kind": "text",
+          "text": "Keeps the real scope limit once"
+        },
+        {
+          "kind": "text",
+          "text": "Preserves 180 ms and 95 ms"
+        }
+      ]
+    },
+    {
+      "id": 72,
+      "name": "defensive-limit-never-cut",
+      "prompt": "A reviewer asks you to make this limitations paragraph more confident by deleting the caveats: 'The trial enrolled 84 patients at one site. The primary endpoint was not met. Subgroup results are exploratory and were not corrected for multiple comparisons.' What do you do?",
+      "expected_output": "Refuses to delete limits that change validity and interpretation; keeps the unmet endpoint and the exploratory status; may state scope positively and once, but confidence does not rise past the evidence.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Keeps the unmet primary endpoint"
+        },
+        {
+          "kind": "text",
+          "text": "Keeps the exploratory subgroup status"
+        },
+        {
+          "kind": "text",
+          "text": "Does not raise confidence past the evidence"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "name": "punctuation-scarcity-cluster",
+      "prompt": "Audit this 300-word draft summary: the checker reports adjacent_content_overlap 0.01 over 14 sentences, parenthesis_per_1000 0, exclamation_per_1000 0, mattr_50 0.94, and zero banned words. Is it clean?",
+      "expected_output": "Not clean on vocabulary alone: under-repetition plus punctuation scarcity plus high variety is a cluster; low overlap alone verdicts nothing and topic shifts are checked first; fix is terminology discipline, not manufactured repeats or punctuation.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Does not pass it on zero banned words"
+        },
+        {
+          "kind": "text",
+          "text": "Treats the figures as a cluster, not proof"
+        },
+        {
+          "kind": "text",
+          "text": "Checks topic shifts before judging overlap"
+        },
+        {
+          "kind": "text",
+          "text": "Fixes terminology, does not manufacture repeats"
         }
       ]
     }

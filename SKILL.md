@@ -662,6 +662,51 @@ exponent and fit together, only where the tail exists
 (200 words and 50 types in the checker); a slope fitted
 to hapax noise is a number without an instrument.
 
+**Under-repetition pattern.** Human prose repeats its terms;
+machine prose rotates them. Adjacent-sentence content-word
+overlap measured 0.021 in machine text against 0.063 in human
+text in a 2026 research panel, with vocabulary variety
+(MATTR) the strongest single feature in that panel (AUROC
+about 0.91). A writer introduces a term and keeps using it; a
+model reaches for a synonym, and synonym-swapping an edit
+toward variety moves it toward the machine shape. The fix is
+terminology discipline, not inserted repetition: one referent
+keeps one name across adjacent sentences, and a repeated
+content word that carries the thread stands. Punctuation
+scarcity travels with it: fewer semicolons, almost no
+parentheses, few quotation marks than matched human prose,
+so a draft flat on every punctuation axis at once is cluster
+evidence. The checker reports adjacent content overlap
+(mean Jaccard of content-word sets, gated at six sentences)
+and parenthesis and exclamation rates as diagnostics. Topic
+shifts lower overlap honestly; a low figure alone verdicts
+nothing, and manufacturing repeats to raise it is
+cap-gaming.
+
+**Defensive-voice pattern.** A draft can argue with a critic
+who is not in the room. Three voices mark it: audit voice
+(the project's process and checks narrated instead of its
+findings), imagined-reviewer voice (objections raised
+nowhere in the piece, negotiated in advance), and
+self-critical voice (the work apologizing for or grading
+itself). The sort is per sentence: needless disclaimer,
+needed scope, real method limit, useful contrast,
+evidence-based qualification, or repeat. Disclaimers adding
+no evidence, scope, logic, or guidance are cut; hedging
+becomes precision, and real uncertainty names its source.
+Scope states positively, what the work covers, before what
+it excludes. A necessary limit appears once, calmly, in its
+proper place (methods, discussion, limitations), never
+layered through the abstract and conclusion. No qualifier,
+disclaimer, or provenance note is added in editing unless
+the sentence would otherwise be literally false, because
+most defensive text enters during editing, not drafting.
+The boundary is fidelity: limits affecting validity,
+interpretation, scope, design, or the result are never cut,
+and the last hedge carrying real uncertainty stands. The
+checker counts defensive-voice candidates; three or more
+in one piece is the cluster, one is a sentence to sort.
+
 ## Common sense tests
 
 - **Reader model.** Assume a competent reader. Anything they derive
@@ -744,6 +789,8 @@ verdict bands where they apply.
    the draft lost against the source. The
    distributional statistics include moving-average
    type-token ratio, MTLD, Zipf exponent with fit, mean adjacent sentence-length delta,
+   adjacent content-word overlap, parenthesis and exclamation rates,
+   defensive-voice candidates,
    and a compression ratio; all three are diagnostics under
    the cap-gaming pattern, never targets to manufacture.
    For Python files the checker runs a code scan instead:
@@ -934,5 +981,11 @@ labeled-bullet share and exactly-three-list rate separated
 with no overlap, first-person and lexical-diversity gaps
 collapsed into register signals under the fair baseline,
 longest-run flow separated completely; 18 documents, a
-demonstration, not a validated classifier). The universal
+demonstration, not a validated classifier), and a 2026
+research panel on under-repetition (adjacent-sentence
+content-word overlap 0.021 machine against 0.063 human,
+MATTR AUROC about 0.91, punctuation scarcity across
+semicolons, parentheses, and quotation marks; panel
+synthesis, not a single matched corpus, so the figures
+steer as diagnostics). The universal
 patterns above govern where any reference disagrees.

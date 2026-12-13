@@ -155,6 +155,16 @@
       "file": "clean-rtl-01.html",
       "label": "clean",
       "mode": "ui"
+    },
+    {
+      "file": "slop-defensive-01.txt",
+      "label": "slop",
+      "mode": "text"
+    },
+    {
+      "file": "clean-defensive-01.txt",
+      "label": "clean",
+      "mode": "text"
     }
   ]
 }

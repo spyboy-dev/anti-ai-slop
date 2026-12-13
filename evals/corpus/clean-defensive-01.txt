@@ -1,0 +1,1 @@
+The cache covers the read path and cuts stale reads from 4.1% to 0.3% in the March trace. Invalidation runs on write, so a reader can still see the old value for up to 200 ms. The March trace came from one region; latency on other regions is unmeasured. Write throughput did not change.

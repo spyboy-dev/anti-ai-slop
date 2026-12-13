@@ -5,7 +5,7 @@ Removes AI-slop patterns from writing, code, UI, and marketing copy.
 ## Install
 
 ```sh
-npx skills add spyboi-dev/anti-ai-slop
+npx skills add spyboy-dev/anti-ai-slop
 ```
 
 Manual install: clone this repo into your agent's skills directory.
@@ -13,7 +13,7 @@ Manual install: clone this repo into your agent's skills directory.
 Claude Code plugin:
 
 ```sh
-/plugin marketplace add spyboi-dev/anti-ai-slop
+/plugin marketplace add spyboy-dev/anti-ai-slop
 /plugin install anti-ai-slop@anti-ai-slop
 ```
 
@@ -29,7 +29,7 @@ The skill audits the file and scores the result out of 50. Below
 Without an agent, run the checker directly:
 
 ```sh
-uvx --from git+https://github.com/spyboi-dev/anti-ai-slop anti-ai-slop-check <file>
+uvx --from git+https://github.com/spyboy-dev/anti-ai-slop anti-ai-slop-check <file>
 ```
 
 From a clone, `python3 scripts/check_slop.py <file>` does the same.

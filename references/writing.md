@@ -301,6 +301,30 @@ Structural:
   old direction; the checker reports type-token ratio with its
   direction stated, and the finding weighs it as current-era
   evidence only.
+- Under-repetition: adjacent sentences sharing almost no
+  content words because each referent was renamed for variety.
+  Measured overlap runs about a third of the human rate; the
+  writer who introduced a term keeps it, the model rotates
+  synonyms. Restore the original term where the referent is
+  the same; never insert repeats or dumb down vocabulary to
+  chase the number. Punctuation scarcity (semicolons,
+  parentheses, quotation marks all near zero across a long
+  piece) is the travelling companion, judged as a cluster.
+  The checker reports adjacent_content_overlap and the
+  parenthesis and exclamation rates.
+- Defensive voice: audit narration (process and checks
+  reported instead of findings), imagined-reviewer rebuttals
+  (objections nobody raised), and self-critical grading or
+  apology. Sort each defensive sentence: needless disclaimer,
+  needed scope, real limit, useful contrast, evidence-based
+  qualification, repeat. Cut the first and last; state scope
+  positively; move a necessary limit to its one proper place
+  and state it once. Add no qualifier in editing unless the
+  sentence would otherwise be literally false. Never cut a
+  limit that changes validity, interpretation, scope, design,
+  or the result, and never cut the last real hedge. The
+  checker reports defensive candidates; the sort is the
+  judgment.
 - Email overshoot: work email written past human casualness,
   contractions and informality markers stacked beyond what a
   colleague produces, while names, attachments, and figures go

@@ -1,5 +1,56 @@
 # Changelog
 
+## 1.19.0 (2026-12-13)
+
+- Under-repetition pattern: human prose repeats its terms
+  across sentence boundaries; machine prose rotates
+  synonyms. Adjacent-sentence content-word overlap
+  measured 0.021 machine against 0.063 human in a 2026
+  research panel, vocabulary variety the strongest
+  single feature there (AUROC about 0.91), with
+  punctuation scarcity (semicolons, parentheses,
+  quotation marks) travelling as a cluster.
+  check_slop.py reports adjacent_content_overlap (mean
+  Jaccard of content-word sets, gated at six sentences)
+  and parenthesis and exclamation rates. Diagnostic
+  only: honest topic shifts lower overlap, a clean
+  short fixture measured 0.008, and manufacturing
+  repeats to raise the figure is cap-gaming. The fix is
+  terminology discipline. Rotated-term fixture overlap
+  0.0 against 0.113 for the same facts with one term
+  kept.
+- Defensive-voice pattern: audit narration, imagined-
+  reviewer rebuttals, and self-critical grading sorted
+  per sentence (needless disclaimer, needed scope, real
+  limit, useful contrast, evidence-based qualification,
+  repeat). Scope states positively; a necessary limit
+  appears once in its proper place; no qualifier is
+  added in editing unless the sentence would otherwise
+  be literally false. Limits affecting validity,
+  interpretation, scope, design, or the result are
+  never cut, and the last real hedge stands. The
+  checker counts defensive candidates; three or more
+  is the cluster. Corpus grows to 31 fixtures
+  (defensive pair: 10 candidates flagged, the clean
+  fixture with one real limit unflagged); gates hold
+  at recall 1.0, precision 1.0, zero false positives.
+- Install routes point at the current account:
+  README, plugin and marketplace manifests, package
+  metadata, and the SARIF information URI named the
+  suspended account, so the printed install commands
+  failed. All now name spyboy-dev; npx skills add
+  spyboy-dev/anti-ai-slop --list finds the skill, and
+  the repo description was read back clean.
+- Evals grow to 73 cases (under-repetition, defensive
+  sort, defensive limit never cut, punctuation-scarcity
+  cluster). Iteration 19: 312 assertions total, new-case
+  15/15 (self-graded under the self-scorer pattern);
+  overlap and defensive evidence comes from the
+  checker on fixtures. Trigger queries: 54 should, 11
+  should-not. The rule pack records the overlap and
+  defensive checks at 1.19.0. Package and plugin
+  versions synced.
+
 ## 1.18.0 (2026-12-13)
 
 - Edit-trajectory pattern: generation and editing move

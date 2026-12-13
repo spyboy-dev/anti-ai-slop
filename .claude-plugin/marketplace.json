@@ -3,8 +3,8 @@
   "name": "anti-ai-slop",
   "description": "Anti AI Slop: one skill across writing, code, UI, and marketing copy.",
   "owner": {
-    "name": "spyboi-dev",
-    "url": "https://github.com/spyboi-dev"
+    "name": "spyboy-dev",
+    "url": "https://github.com/spyboy-dev"
   },
   "plugins": [
     {
