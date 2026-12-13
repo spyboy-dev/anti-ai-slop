@@ -707,6 +707,32 @@ and the last hedge carrying real uncertainty stands. The
 checker counts defensive-voice candidates; three or more
 in one piece is the cluster, one is a sentence to sort.
 
+**Compression pattern.** Post-training rewards information
+density over ease of comprehension, so machine prose
+compresses: optional words drop, verbs freeze into nouns,
+modifiers stack, and participial clauses replace finite
+ones. The result is grammatical and costlier to parse.
+Measured register effects are large (Reinhart et al.,
+PNAS 2025: present participial clauses up to 5.3x the
+human rate, d=1.38; that-clause subjects 2.6x; phrasal
+coordination 1.9x; nominalizations 1.5-2x), and syntactic
+compression tells survive paraphrase control (Clark,
+Martin and Mahowald, 2026): dropped relativizers,
+ad-hoc denominal verbs, inanimate subjects with animate
+verbs, stacked noun compounds, long dependencies, and
+unattested word pairings coined by default. The test per
+finding: would a competent writer have spent the extra
+tokens on the longer variant? Restore what compression
+removed (the optional word, the verb, the finite clause,
+the author) where the reader must re-parse; conventional
+denominal verbs, field-natural nominal terms, and one
+deliberate participial clause stand. Genre misalignment
+is the lexical form: fiction-register words carrying
+complex-interrelation and positive valence in a paper or
+email fail the genre test, not a word list. The checker
+counts participial-clause and that-clause-subject
+candidates; density in cluster decides, never one span.
+
 ## Common sense tests
 
 - **Reader model.** Assume a competent reader. Anything they derive
@@ -768,7 +794,8 @@ verdict bands where they apply.
    `python3 scripts/check_slop.py <file>` reports banned vocabulary,
    banned phrases, machine artifacts, em dash density, measured-tell
    statistics ("rather than" contrasts, lists of three,
-   nominalization density), evaluative-rating phrases, cadence-band
+   nominalization density, participial-clause and
+   that-clause-subject candidates), evaluative-rating phrases, cadence-band
    statistics (share of sentences in the uniform length band,
    longest band run, sentence-start diversity, colon and semicolon
    density), distributional statistics (commas per sentence,

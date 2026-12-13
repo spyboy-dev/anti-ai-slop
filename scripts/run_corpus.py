@@ -73,8 +73,10 @@ def flagged(report):
                       and st.get("labeled_bullet_share", 0) >= 0.3)
     defensive_hit = report.get("defensive", {}).get(
         "defensive_candidate_count", 0) >= 3
+    compression_hit = report.get("measured_tells", {}).get(
+        "compression_cluster", False)
     return (strong > 0 or distributional_hit or academic_hit or refs_hit
-            or structural_hit or defensive_hit
+            or structural_hit or defensive_hit or compression_hit
             or report["slop_density"]["band"] in ("heavy", "saturated"))
 
 

@@ -1,5 +1,43 @@
 # Changelog
 
+## 1.20.0 (2026-12-13)
+
+- Compression pattern: post-training rewards information
+  density over ease of comprehension, so optional words
+  drop, verbs freeze into nouns, modifiers stack, and
+  participial clauses replace finite ones. Measured
+  register effects: present participial clauses up to
+  5.3x the human rate (d=1.38), that-clause subjects
+  2.6x, phrasal coordination 1.9x, nominalizations
+  1.5-2x (Reinhart et al., PNAS 2025); syntactic
+  compression tells survive paraphrase control (Clark,
+  Martin and Mahowald, 2026). The test per finding:
+  would a competent writer have spent the extra tokens
+  on the longer variant? Conventional denominal verbs
+  and field-natural nominal terms stand.
+- Writing gains compression syntax, ad-hoc denominal
+  verbs, unattested pairings, and genre misalignment
+  (fiction-register vocabulary in a paper or email
+  fails the genre test, not a word list; structural
+  findings outrank word findings).
+- check_slop.py counts participial-clause and
+  that-clause-subject candidates in measured_tells,
+  with a compression_cluster verdict at three or more
+  participial clauses across six or more sentences at
+  0.4 per sentence. Candidates, not verdicts: ordinary
+  prose uses comma plus -ing too. Corpus grows to 33
+  fixtures (compression pair: 21 participial candidates
+  flagged, the clean fixture at zero); gates hold at
+  recall 1.0, precision 1.0, zero false positives.
+- Evals grow to 77 cases (participial compression,
+  denominal verbs, that-clause subject, genre
+  misalignment). Iteration 20: 322 assertions total,
+  new-case 10/10 (self-graded under the self-scorer
+  pattern); compression evidence comes from the checker
+  on fixtures. Trigger queries: 56 should, 11
+  should-not. The rule pack records the compression
+  checks at 1.20.0. Package and plugin versions synced.
+
 ## 1.19.0 (2026-12-13)
 
 - Under-repetition pattern: human prose repeats its terms

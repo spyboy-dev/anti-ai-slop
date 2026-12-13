@@ -206,6 +206,29 @@ Structural:
 - Dropped-connector relatives: relative clauses with the connector
   removed where the removal creates a momentary misparse. Restore
   the connector when its absence costs a re-read.
+- Compression syntax: optional words dropped, verbs frozen,
+  participial clauses in place of finite ones, because
+  density was rewarded over parse ease. Restore the
+  relativizer where its absence costs a re-read, the verb
+  where a noun carries the action, and a finite clause
+  where a comma plus -ing clause pretends to explain.
+  Participial clauses measure up to 5.3x the human rate;
+  that-clause subjects 2.6x; noun-triple phrasal
+  coordination 1.9x. One instance is prose; density is
+  the finding, and the checker counts the candidates.
+- Ad-hoc denominal verbs: novel noun-to-verb conversions
+  the reader has never seen, forcing a part-of-speech
+  re-read. Write the phrase out. Conventional conversions
+  the field already uses stand.
+- Unattested pairings: rare word combinations coined by
+  default rather than deliberately. Prefer the attested
+  collocation unless the coinage earns its place.
+- Genre misalignment: fiction-register vocabulary
+  (complex-interrelation, positive-valence words) in a
+  paper, email, or README. The test is whether the word
+  belongs in competent writing in that genre, not whether
+  a list contains it; structural compression findings
+  outrank word findings.
 - Abstract metaphor nouns: strategy-flavored nouns (substrate,
   wedge, vector, surface, flywheel) standing in for a named
   mechanism. Name the mechanism; keep the metaphor only when the

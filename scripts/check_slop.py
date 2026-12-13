@@ -329,6 +329,22 @@ def measured_tells(text):
             self_answered += 1
     lengths = [len(s.split()) for s in sentences]
     long_sents = sum(1 for x in lengths if x > 35)
+    # Compression syntax (Clark, Martin and Mahowald 2026;
+    # Reinhart et al., PNAS 2025): post-training rewards
+    # information density over ease of comprehension, so
+    # optional words drop, verbs freeze into nouns, and
+    # participial clauses replace finite ones. Present
+    # participial clauses measured up to 5.3x the human
+    # rate (d=1.38), that-clause subjects 2.6x, phrasal
+    # coordination 1.9x. Candidates only: a comma plus an
+    # -ing word also occurs in ordinary prose, so density
+    # and cluster decide, never one instance.
+    participial = len(re.findall(r",\s+[a-z]+ing\b", low))
+    that_subject = sum(1 for s in sentences
+                       if re.match(r"that\b", s.lower()))
+    compression_cluster = bool(
+        len(sentences) >= 6 and participial >= 3
+        and participial / len(sentences) >= 0.4)
     return {
         "rather_than": rather,
         "rather_than_per_1000": per1000(rather),
@@ -340,6 +356,10 @@ def measured_tells(text):
         "self_answered_questions": self_answered,
         "long_sentences_over_35w": long_sents,
         "max_sentence_words": max(lengths) if lengths else 0,
+        "participial_clauses": participial,
+        "participial_per_1000": per1000(participial),
+        "that_clause_subjects": that_subject,
+        "compression_cluster": compression_cluster,
     }
 
 
@@ -2061,7 +2081,7 @@ def export_rules():
     """
     pack = {
         "schema": "anti-ai-slop-rules/1",
-        "version": "1.19.0",
+        "version": "1.20.0",
         "code_checks": {"mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately", "findings": [{"rule": "code-peak-complexity", "threshold": "peak function complexity 20 or more"}, {"rule": "code-entrypoint-accumulation", "threshold": "main holds the peak at 20 or more"}, {"rule": "code-complexity-cluster", "threshold": "three or more functions at 20 or more"}], "ratio_rule": "complexity-share ratios dilute when trivial helpers are added and jump at the threshold line; absolutes (peak, counts at 10 and 20, entrypoint) decide, the ratio rides beside them", "basis": "SlopCodeBench dissection 2026: erosion ratio fell 0.82 to 0.49 while peak complexity climbed 18 to 32 with no function split; iterative runs write 20-30% more code at 2x cost, concentrating complexity in the entrypoint"},
         "structural_checks": {"basis": "register-controlled measurement 2026, 10 generated landing pages vs 8 pre-LLM human texts: labeled bullets 53-100% of bullets vs 0-11%, exactly-three lists 6.3-15.9 vs 0-2.0 per 1000 words, longest-run flow 0.19-0.41 vs 0.49-0.73 pooled percentile; 18 documents, demonstration not validation", "metrics": ["labeled_bullet_share with denominator", "fragment_sentence_share", "mean_longest_run_words", "sentences_clearing_10w_run_share", "comma_couplet_headings", "imperative_headings", "opening_identity_stated"], "rule": "shares require absolute counts beside density; under 4 bullets or 6 sentences no signal; first-person and lexical-diversity gaps collapsed under a register-matched baseline, so baselines stay adversarial"},
         "technical_span_checks": {"mode": "--source rewrite comparison", "spans": ["fenced code", "inline code", "urls", "headings", "table rows"], "rule": "technical spans survive a prose edit verbatim; a missing span gates the exit code and lands in SARIF as technical-span-missing; edit intensity scales prose only"},
@@ -2069,6 +2089,7 @@ def export_rules():
         "judge_limit": {"basis": "model judges agree with human slop labels at kappa 0.01-0.03, under-flag about fivefold, span extraction precision 0.14 recall 0.11 (Shaib et al., arXiv:2509.19163, rev. 2026-01-24)", "rule": "deterministic exit codes gate; model scores steer; severity and confidence stay separate axes"},
         "base_rate": {"basis": "15,594 pre-ChatGPT student essays vs 600 model essays on matched prompts (2026): at least one core sign in 13.4% of student essays vs 15.0% of model essays; two or more distinct core signs in 0.3% vs 2.0%", "rule": "a tell at the matched population's base rate never flags; count distinct sign classes and require lift over the population baseline"},
         "reference_checks": {"doi_shape": "10.<4-9 digits>/<suffix>", "arxiv_shape": "arXiv:YYMM.NNNNN", "isbn13": "checksum validated", "offline_only": False, "online": {"flag": "--online", "sources": ["crossref (authoritative metadata)", "openalex (coverage, retraction flag)", "doi handle API (existence)", "arxiv API"], "title_match_thresholds": {"verified": 0.90, "possible_match": 0.75}, "statuses": ["verified", "possible_match", "mismatch", "needs_correction", "resolved", "not_found", "check_failed"], "rule": "a failed source is named and never counts as fabrication; entries without identifiers get no fabrication verdict"}, "note": "shape decides nothing about resolution; without --online the report states resolution was not checked"},
+        "compression_checks": {"basis": "syntactic compression measurement 2026 and register measurement (Reinhart et al., PNAS 2025): present participial clauses up to 5.3x human rate (d=1.38), that-clause subjects 2.6x, phrasal coordination 1.9x, nominalizations 1.5-2x", "metrics": ["participial_clauses", "participial_per_1000", "that_clause_subjects", "compression_cluster"], "rule": "candidates, not verdicts; restore optional words, finite clauses, and verbs where a competent writer would spend the extra tokens; conventional denominal verbs and field-natural nominal terms stand"},
         "distributional_diagnostics": {"mattr_window": 50, "metrics": ["mattr_50", "mtld", "adjacent_delta_mean", "adjacent_content_overlap", "parenthesis_per_1000", "exclamation_per_1000", "compression_ratio", "hapax_ratio", "word_entropy", "nonstopword_ratio", "zipf_exponent", "zipf_r2"], "under_repetition": "adjacent content-word overlap (mean Jaccard, gated at 6 sentences) measured 0.021 machine vs 0.063 human (2026 research panel); synonym rotation is the mechanism, terminology discipline the fix; diagnostic, never a target", "defensive_voice": "audit, imagined-reviewer, and self-critical candidates counted; sort per sentence, necessary limits stated once in their proper place and never cut", "zipf_rule": "exponent from the document rank-frequency table, reported only at 200+ words and 50+ types, with fit r2; natural text near 1", "edit_trajectory": "rewrite delta reports entropy and lexical-density deltas; generation raises both jointly, model editing drops both (GEN benchmark, EMNLP 2026)", "rule": "diagnostics, never targets; manufactured spread is cap-gaming; lexical diagnostics carry a measured 22% false-positive rate on independent writing and never verdict alone"},
         "package_checks": {"basis": "USENIX Security 2025 (19.7% of 2.23M samples); 2026 five-model replication 4.62-6.10% with 127 names all five models invent identically; most invented names are conflations of two real names, not misspellings", "online": {"flag": "--online", "sources": ["pypi", "npm registry + downloads API", "crates.io"], "statuses": ["verified (age 365d+)", "exists", "suspicious_new (age under 90d)", "not_found", "check_failed"], "rule": "existence proves nothing once a hallucinated name is registered; age, repository, and downloads carry the verdict; a failed source is named and never counts as fabrication; imports are never resolved because import name is not distribution name", "install_behavior": "npm install-time scripts (preinstall/install/postinstall/prepare) and PyPI sdist-only latest releases are recorded per package; install code on a suspicious_new name is part of the finding, on an established name it is stated, not flagged"}},
         "per_model_weights": {

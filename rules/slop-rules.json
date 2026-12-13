@@ -1,6 +1,6 @@
 {
   "schema": "anti-ai-slop-rules/1",
-  "version": "1.19.0",
+  "version": "1.20.0",
   "code_checks": {
     "mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately",
     "findings": [
@@ -88,6 +88,16 @@
       "rule": "a failed source is named and never counts as fabrication; entries without identifiers get no fabrication verdict"
     },
     "note": "shape decides nothing about resolution; without --online the report states resolution was not checked"
+  },
+  "compression_checks": {
+    "basis": "syntactic compression measurement 2026 and register measurement (Reinhart et al., PNAS 2025): present participial clauses up to 5.3x human rate (d=1.38), that-clause subjects 2.6x, phrasal coordination 1.9x, nominalizations 1.5-2x",
+    "metrics": [
+      "participial_clauses",
+      "participial_per_1000",
+      "that_clause_subjects",
+      "compression_cluster"
+    ],
+    "rule": "candidates, not verdicts; restore optional words, finite clauses, and verbs where a competent writer would spend the extra tokens; conventional denominal verbs and field-natural nominal terms stand"
   },
   "distributional_diagnostics": {
     "mattr_window": 50,
