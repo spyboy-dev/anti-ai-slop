@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.21.1 (2026-12-13)
+
+- README Use paragraph trimmed back to check categories; per-type detail stays in checker output and references. Rule pack, package, and plugin versions synced.
+
 ## 1.21.0 (2026-12-13)
 
 - Glossary pattern: one concept keeps one canonical name

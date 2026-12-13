@@ -35,18 +35,13 @@ uvx --from git+https://github.com/spyboy-dev/anti-ai-slop anti-ai-slop-check <fi
 From a clone, `python3 scripts/check_slop.py <file>` does the same.
 
 Text files get pattern and measurement checks in English,
-Spanish, or Chinese, reference checks for citations and
-identifiers and package checks for install commands (shape
-offline; resolution, cited-title matching, and registry
-age and download evidence with `--online`), plus voice-profile and
-rewrite-delta reports when a sample or source is supplied, and
-a glossary check (`--glossary`) that flags competing terms
-against one canonical name per concept. Python files
-get a complexity scan: peak function complexity, entrypoint load, and
-counts at each threshold. HTML and CSS files get the UI scan. `check_slop.py --export-rules` emits
-the rule pack as JSON for other tools, and
-`scripts/render_check.py` checks a browser's computed styles at
-each shipped width.
+Spanish, or Chinese, reference and package checks (shape
+offline; resolution and registry evidence with `--online`),
+voice-profile and rewrite-delta reports, and a glossary check
+(`--glossary`). Python files get a complexity scan; HTML and
+CSS files get the UI scan. `check_slop.py --export-rules`
+emits the rule pack as JSON, and `scripts/render_check.py`
+checks a browser's computed styles at each shipped width.
 
 ## License
 
