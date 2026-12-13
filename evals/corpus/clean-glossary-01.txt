@@ -1,0 +1,1 @@
+Open the workspace and pick a workspace from the list. Each run writes its log to the workspace that owns it. A run that fails keeps its output for the next attempt, and the workspace page shows the last three attempts with their times.

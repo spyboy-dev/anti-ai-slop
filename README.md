@@ -39,7 +39,9 @@ Spanish, or Chinese, reference checks for citations and
 identifiers and package checks for install commands (shape
 offline; resolution, cited-title matching, and registry
 age and download evidence with `--online`), plus voice-profile and
-rewrite-delta reports when a sample or source is supplied. Python files
+rewrite-delta reports when a sample or source is supplied, and
+a glossary check (`--glossary`) that flags competing terms
+against one canonical name per concept. Python files
 get a complexity scan: peak function complexity, entrypoint load, and
 counts at each threshold. HTML and CSS files get the UI scan. `check_slop.py --export-rules` emits
 the rule pack as JSON for other tools, and

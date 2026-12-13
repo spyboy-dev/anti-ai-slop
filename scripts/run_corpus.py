@@ -20,11 +20,13 @@ ROOT = Path(__file__).resolve().parent.parent
 CORPUS = ROOT / "evals" / "corpus"
 
 
-def check(path, lang=None):
+def check(path, lang=None, glossary=None):
     cmd = [sys.executable, str(ROOT / "scripts" / "check_slop.py"),
            str(path), "--json"]
     if lang:
         cmd += ["--lang", lang]
+    if glossary:
+        cmd += ["--glossary", str(CORPUS / glossary)]
     out = subprocess.run(cmd, capture_output=True, text=True)
     return json.loads(out.stdout)
 
@@ -75,8 +77,11 @@ def flagged(report):
         "defensive_candidate_count", 0) >= 3
     compression_hit = report.get("measured_tells", {}).get(
         "compression_cluster", False)
+    glossary_hit = report.get("glossary", {}).get(
+        "competing_count", 0) >= 2
     return (strong > 0 or distributional_hit or academic_hit or refs_hit
             or structural_hit or defensive_hit or compression_hit
+            or glossary_hit
             or report["slop_density"]["band"] in ("heavy", "saturated"))
 
 
@@ -86,7 +91,7 @@ def main():
     tp = fp = fn = tn = 0
     max_clean_density = 0.0
     for case in labels["cases"]:
-        report = check(CORPUS / case["file"], case.get("lang"))
+        report = check(CORPUS / case["file"], case.get("lang"), case.get("glossary"))
         hit = flagged(report)
         density = (report.get("slop_density", {}).get("per_1000")
                    if case["mode"] == "text" else None)

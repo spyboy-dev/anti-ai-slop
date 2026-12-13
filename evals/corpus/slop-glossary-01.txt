@@ -1,0 +1,1 @@
+Open the workspace and pick a project from the list. Each execution writes its log to the space that owns it. A job that fails keeps its output for the next attempt, and the project page shows the last three attempts with their times.

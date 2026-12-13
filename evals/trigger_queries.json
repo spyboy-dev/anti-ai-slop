@@ -69,6 +69,9 @@
     "This abstract sounds defensive, it keeps apologizing for itself",
     "Every sentence renames the same thing, make it read like a person wrote it",
     "Every sentence has a comma plus an -ing clause, audit the syntax",
-    "This paper reads compressed and noun-heavy, loosen it"
+    "This paper reads compressed and noun-heavy, loosen it",
+    "Our docs call it a workspace, a project, and a space in different places, enforce one term",
+    "Pooled stats say agent PRs skip tests, check whether that holds within each repo",
+    "Make the anti-slop rules apply to every reply, not only when the skill loads"
   ]
 }

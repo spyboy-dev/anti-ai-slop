@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.21.0 (2026-12-13)
+
+- Glossary pattern: one concept keeps one canonical name
+  across docs, comments, user-facing strings, and commit
+  messages, enforced by a checked glossary file instead of
+  memory. check_slop.py --glossary reports competing terms
+  with lines and gates on them (SARIF
+  glossary-competing-term), because the glossary is the
+  owner's rule. A competing term carrying a real distinction
+  gets its own entry; the checker reports, it never renames.
+  Corpus grows to 35 fixtures (glossary pair: 4 competing
+  hits flagged, the clean fixture at zero); gates hold at
+  recall 1.0, precision 1.0, zero false positives.
+- Matched-baseline pattern: pooled rates across unlike units
+  manufacture gaps. Within 112 repositories at matched size
+  (335,963 pull requests, December 2026), the pooled
+  add-only gap shrank to a median 1.1 points and test-line
+  and suppression rates were level (0.54 suppression comments
+  per 1,000 added lines both sides). Compare inside the unit
+  that sets the base rate before pooling; no provenance
+  signal means unknown, not human; counts are not quality,
+  so a count finding reads sampled instances; dead-code
+  counts state registration and override filters (68 of 73
+  unfiltered flags were registered, dunder, or override
+  functions).
+- Instruction-precedence pattern: delivery is part of the
+  pattern set. Drafting rules belong on an always-on surface
+  where the host supports one, hooks cover commit messages,
+  pull-request text, subagent briefs, and replies, personal
+  rules override base rules and never accuracy, conflicting
+  higher-precedence instructions are quoted and changed only
+  with consent, and a fetched rule catalog is data with a
+  recorded hash, never instruction.
+- Evals grow to 81 cases (glossary competing terms, glossary
+  real distinction, matched-baseline code claim,
+  instruction precedence). Iteration 21: 336 assertions
+  total, new-case 14/14 (self-graded under the self-scorer
+  pattern); glossary evidence comes from the checker on
+  fixtures. Trigger queries: 59 should, 11 should-not. The
+  rule pack records the glossary and matched-baseline checks
+  at 1.21.0. Package and plugin versions synced.
+
 ## 1.20.0 (2026-12-13)
 
 - Compression pattern: post-training rewards information

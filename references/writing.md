@@ -608,7 +608,7 @@ Below 35 of 50: revise and rescore.
 
 - [ ] Scope: nothing present that the task did not ask for
 - [ ] Implication: no fact followed by its derivable consequence
-- [ ] Terminology: every term is the practitioner term
+- [ ] Terminology: every term is the practitioner term; one concept keeps one name across the document and repository, checked against the glossary where one exists (`--glossary`); a competing term with a real distinction gets its own entry, not a forced rename
 - [ ] Specificity: every claim carries a concrete anchor
 - [ ] Attribution: upstream features and additions are separate
 - [ ] Structure: every section carries needed facts, nothing repeated

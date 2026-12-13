@@ -2062,6 +2062,55 @@ def sarif_report(path, results):
                                            "rules": list(rules.values())}},
                       "results": out}]}
 
+def glossary_stats(text, glossary_text):
+    """Competing terms against the owner's glossary.
+
+    Format, one concept per line:
+        - canonical term: competing term, another competing term
+    Table rows (| canonical | competing, competing |) parse too.
+    The glossary is the owner's own rule, so hits gate. A
+    competing term carrying a real distinction belongs in its
+    own entry; the checker reports, it never renames.
+    """
+    entries = []
+    for raw in glossary_text.splitlines():
+        line = raw.strip()
+        if line.startswith("|") and line.endswith("|"):
+            cells = [c.strip() for c in line.strip("|").split("|")]
+            if len(cells) >= 2 and cells[0].lower() not in (
+                    "canonical", "term", "concept") and set(cells[0]) - set("-: "):
+                canonical, rest = cells[0], cells[1]
+            else:
+                continue
+        else:
+            m = re.match(r"^[-*]\s+([^:]{1,80}):\s*(.+)$", line)
+            if not m:
+                continue
+            canonical, rest = m.group(1).strip(), m.group(2)
+        competing = [c.strip().strip("`") for c in rest.split(",")]
+        competing = [c for c in competing
+                      if c and c.lower() != canonical.lower()]
+        if canonical and competing:
+            entries.append((canonical, competing))
+    hits = []
+    canonical_counts = {}
+    for canonical, competing in entries:
+        canonical_counts[canonical] = len(re.findall(
+            r"\b" + re.escape(canonical) + r"\b", text, re.I))
+        for term in competing:
+            for m in re.finditer(r"\b" + re.escape(term) + r"\b",
+                                 text, re.I):
+                hits.append({
+                    "line": text.count("\n", 0, m.start()) + 1,
+                    "item": term, "canonical": canonical})
+    hits.sort(key=lambda h: h["line"])
+    return {"entries": len(entries),
+            "canonical_counts": canonical_counts,
+            "competing_hits": hits,
+            "competing_count": len(hits)}
+
+
+
 def mask_spans(text, ignore_code, ignore_quotes):
     if ignore_code:
         text = re.sub(r"```.*?```", "", text, flags=re.S)
@@ -2081,9 +2130,11 @@ def export_rules():
     """
     pack = {
         "schema": "anti-ai-slop-rules/1",
-        "version": "1.20.0",
+        "version": "1.21.0",
         "code_checks": {"mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately", "findings": [{"rule": "code-peak-complexity", "threshold": "peak function complexity 20 or more"}, {"rule": "code-entrypoint-accumulation", "threshold": "main holds the peak at 20 or more"}, {"rule": "code-complexity-cluster", "threshold": "three or more functions at 20 or more"}], "ratio_rule": "complexity-share ratios dilute when trivial helpers are added and jump at the threshold line; absolutes (peak, counts at 10 and 20, entrypoint) decide, the ratio rides beside them", "basis": "SlopCodeBench dissection 2026: erosion ratio fell 0.82 to 0.49 while peak complexity climbed 18 to 32 with no function split; iterative runs write 20-30% more code at 2x cost, concentrating complexity in the entrypoint"},
         "structural_checks": {"basis": "register-controlled measurement 2026, 10 generated landing pages vs 8 pre-LLM human texts: labeled bullets 53-100% of bullets vs 0-11%, exactly-three lists 6.3-15.9 vs 0-2.0 per 1000 words, longest-run flow 0.19-0.41 vs 0.49-0.73 pooled percentile; 18 documents, demonstration not validation", "metrics": ["labeled_bullet_share with denominator", "fragment_sentence_share", "mean_longest_run_words", "sentences_clearing_10w_run_share", "comma_couplet_headings", "imperative_headings", "opening_identity_stated"], "rule": "shares require absolute counts beside density; under 4 bullets or 6 sentences no signal; first-person and lexical-diversity gaps collapsed under a register-matched baseline, so baselines stay adversarial"},
+        "glossary_checks": {"mode": "--glossary GLOSSARY.md; lines of the form - canonical: competing, competing (table rows parse too)", "rule": "one concept keeps one canonical name across docs, comments, strings, and commit messages; competing hits gate because the glossary is the owner rule; a competing term with a real distinction gets its own entry, never a forced rename; quoted text and code stay exempt spans", "sarif_rule": "glossary-competing-term"},
+        "matched_baseline": {"basis": "112 repositories, 335,963 pull requests, within-repository matched-size comparison (December 2026): pooled add-only/test/suppression gaps shrank to a median 1.1 points or vanished within repositories; suppression 0.54 per 1000 added lines both sides", "rule": "compare inside the unit that sets the base rate before pooling; no provenance signal means unknown, not human; counts are not quality, read sampled instances; dead-code counts state registration and override filters"},
         "technical_span_checks": {"mode": "--source rewrite comparison", "spans": ["fenced code", "inline code", "urls", "headings", "table rows"], "rule": "technical spans survive a prose edit verbatim; a missing span gates the exit code and lands in SARIF as technical-span-missing; edit intensity scales prose only"},
         "directionality_checks": {"rule": "four or more physical left/right properties with no logical properties flags physical-direction; logical properties mirror under RTL", "stats": ["physical_direction_properties", "logical_direction_properties"]},
         "judge_limit": {"basis": "model judges agree with human slop labels at kappa 0.01-0.03, under-flag about fivefold, span extraction precision 0.14 recall 0.11 (Shaib et al., arXiv:2509.19163, rev. 2026-01-24)", "rule": "deterministic exit codes gate; model scores steer; severity and confidence stay separate axes"},
@@ -2278,6 +2329,10 @@ def main():
         with open(sys.argv[sys.argv.index("--source") + 1],
                   encoding="utf-8", errors="replace") as f:
             report["rewrite_delta"] = rewrite_delta(text, f.read())
+    if "--glossary" in sys.argv:
+        with open(sys.argv[sys.argv.index("--glossary") + 1],
+                  encoding="utf-8", errors="replace") as f:
+            report["glossary"] = glossary_stats(text, f.read())
     report["slop_density"] = slop_density(report, words)
 
     if lang == "zh":
@@ -2302,6 +2357,7 @@ def main():
                 "technical_span_missing_count", 0)
         )
 
+    total_hits += report.get("glossary", {}).get("competing_count", 0)
     if as_sarif:
         results = []
         if lang == "zh":
@@ -2320,6 +2376,9 @@ def main():
                         "importance_phrases", "closer_phrases"):
                 for h in report[key]:
                     results.append((key.replace("_", "-"), h["line"], f"{key}: {h['item']}"))
+        for h in report.get("glossary", {}).get("competing_hits", []):
+            results.append(("glossary-competing-term", h["line"],
+                            f"competing term {h['item']}; glossary canonical: {h['canonical']}"))
         for h in report["artifacts"]:
             results.append(("machine-artifact", h["line"], f"{h['kind']}: {h['item']}"))
         for c in report["references"].get("online_checks", []):
@@ -2379,6 +2438,12 @@ def main():
         print(f"cross-language habits: {report['cross_language']}")
         print(f"structural: {report['structural']}")
         print(f"defensive: {report['defensive']}")
+        if "glossary" in report:
+            g = report["glossary"]
+            print(f"glossary: {g['entries']} entries, "
+                  f"{g['competing_count']} competing-term hits")
+            for h in g["competing_hits"]:
+                print(f"  line {h['line']}: {h['item']} -> {h['canonical']}")
         print(f"cadence: {report['cadence']}")
         print(f"distributional: {report['distributional']}")
         print(f"academic: {report['academic']}")

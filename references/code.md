@@ -432,6 +432,33 @@ out of scope here; slop fails at human utility, not correctness.
   beside them; a ratio improving while absolutes worsen
   reports the absolutes.
 
+## Matched baselines for code claims
+
+- **Within-unit comparison.** Claims about agent-written code
+  compare inside the repository, at matched change size,
+  before pooling: pooled over 112 repositories, agent-signed
+  pull requests looked add-only, test-light, and
+  suppression-heavy; within repositories at matched size the
+  add-only gap was a median 1.1 points and the test-line and
+  suppression rates were level (December 2026, 335,963
+  pull requests). Repositories that use agents most also add
+  the most new code, so pooling mixes the adoption rate into
+  the quality rate.
+- **No signal is unknown.** A change with no agent signature
+  is unclassified, not human-written. Unsigned agent work in
+  the comparison set pulls gaps toward zero; report no
+  detectable gap, never proven equal, and name the signal
+  (trailer, bot author, branch name) the classification read.
+- **Counts are not quality.** Test lines, suppression
+  comments, and complexity per 100 lines are counts. A
+  finding from a count reads sampled instances, especially
+  the outliers driving it, and says what they were.
+- **Dead-code filters.** An unused-function count without
+  registration and override filters is mostly noise (68 of 73
+  flags in a five-repository trial: decorator-registered
+  commands, dunder methods, overrides). State the filters, or
+  do not report the count.
+
 ## Gate placement and mirrors
 
 Verification has a location, not only a strength. Fleet

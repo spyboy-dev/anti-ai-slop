@@ -1,6 +1,6 @@
 {
   "schema": "anti-ai-slop-rules/1",
-  "version": "1.20.0",
+  "version": "1.21.0",
   "code_checks": {
     "mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately",
     "findings": [
@@ -32,6 +32,15 @@
       "opening_identity_stated"
     ],
     "rule": "shares require absolute counts beside density; under 4 bullets or 6 sentences no signal; first-person and lexical-diversity gaps collapsed under a register-matched baseline, so baselines stay adversarial"
+  },
+  "glossary_checks": {
+    "mode": "--glossary GLOSSARY.md; lines of the form - canonical: competing, competing (table rows parse too)",
+    "rule": "one concept keeps one canonical name across docs, comments, strings, and commit messages; competing hits gate because the glossary is the owner rule; a competing term with a real distinction gets its own entry, never a forced rename; quoted text and code stay exempt spans",
+    "sarif_rule": "glossary-competing-term"
+  },
+  "matched_baseline": {
+    "basis": "112 repositories, 335,963 pull requests, within-repository matched-size comparison (December 2026): pooled add-only/test/suppression gaps shrank to a median 1.1 points or vanished within repositories; suppression 0.54 per 1000 added lines both sides",
+    "rule": "compare inside the unit that sets the base rate before pooling; no provenance signal means unknown, not human; counts are not quality, read sampled instances; dead-code counts state registration and override filters"
   },
   "technical_span_checks": {
     "mode": "--source rewrite comparison",

@@ -175,6 +175,18 @@
       "file": "clean-compression-01.txt",
       "label": "clean",
       "mode": "text"
+    },
+    {
+      "file": "slop-glossary-01.txt",
+      "label": "slop",
+      "mode": "text",
+      "glossary": "glossary.md"
+    },
+    {
+      "file": "clean-glossary-01.txt",
+      "label": "clean",
+      "mode": "text",
+      "glossary": "glossary.md"
     }
   ]
 }
