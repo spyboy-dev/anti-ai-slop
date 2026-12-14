@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.25.0 (2026-12-14)
+
+- Device-budget pattern: a rhetorical device earns one
+  use; stamped across a piece it becomes the template.
+  check_slop.py counts negation openers, contrast frames,
+  two-fragment headings, colon reveals, and self-answered
+  questions against a budget of one use per class per
+  1,000 words. Excess of four or more across at least two
+  classes is device_over_budget, so one deliberate device
+  stands and a short page cannot spend every device at
+  once. Rotating to fresh devices to stay under each cap
+  is cap-gaming; total inventory is the finding. Copy
+  gains the budget rule.
+- Corpus grows to 43 fixtures (device pair: the slop
+  fixture flags on device excess alone at density 0.0,
+  the clean fixture with one negation opener at zero);
+  gates hold at recall 1.0, precision 1.0, zero false
+  positives. Evals grow to 97 cases (device over-budget,
+  single-device voice, device rotation, unverified
+  install door). Iteration 25: 396 assertions total,
+  new-case 14/14 (self-graded under the self-scorer
+  pattern); device evidence comes from the checker on
+  fixtures. Trigger queries: 69 should, 11 should-not.
+  The rule pack records the device-budget checks at
+  1.25.0. Package and plugin versions synced.
+
 ## 1.24.0 (2026-12-14)
 
 - Discrimination pattern: a rate ratio is not a

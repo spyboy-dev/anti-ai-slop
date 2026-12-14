@@ -363,6 +363,53 @@ def measured_tells(text):
     }
 
 
+def device_budget(text):
+    """Budgeted rhetorical devices.
+
+    One deliberate device is voice; the same device stamped
+    across a piece is a template. Each device class gets a
+    budget of one use per 1,000 words (minimum one); excess
+    across at least two classes is the finding, so a single
+    repeated habit in a long technical text does not verdict
+    alone and a short page cannot spend every device at once.
+    """
+    low = text.lower()
+    words = len(re.findall(r"[a-z']+", low))
+    sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
+    negation = sum(1 for x in sentences
+                   if re.match(r"(no|not|never|none)\b", x.lower())
+                   and len(x.split()) <= 12)
+    contrast = len(re.findall(
+        r"\bnot (?:just |only )?[^.!?]{1,60}?,? but\b"
+        r"|\b(?:isn't|is not|aren't|are not) [^.!?]{1,60}?,? (?:it's|it is|they're|they are)\b",
+        low))
+    two_fragment = 0
+    for ln in text.splitlines():
+        t = ln.strip().lstrip("#").strip()
+        m = re.match(r"^([A-Z][^.!?]{1,40})\.\s+([A-Z][^.!?]{1,40})\.?$", t)
+        if m and len(t.split()) <= 10:
+            two_fragment += 1
+    colon_reveal = sum(1 for x in sentences
+                       if re.match(r"^[A-Za-z][A-Za-z ]{1,30}:\s+\S", x)
+                       and len(x.split()) <= 18)
+    self_answered = 0
+    for a, b in zip(sentences, sentences[1:]):
+        if a.rstrip().endswith("?") and re.match(
+                r"(it|that|this|yes|no|the answer)\b", b.lower()):
+            self_answered += 1
+    counts = {"negation_openers": negation, "contrast_frames": contrast,
+              "two_fragment_headings": two_fragment,
+              "colon_reveals": colon_reveal,
+              "self_answered_questions": self_answered}
+    budget = 1 + words // 1000
+    over = {k: v - budget for k, v in counts.items() if v > budget}
+    excess = sum(over.values())
+    return {**counts, "budget_per_class": budget,
+            "over_budget_classes": sorted(over),
+            "excess": excess,
+            "device_over_budget": bool(excess >= 4 and len(over) >= 2)}
+
+
 def cross_language(text):
     """Habits measured across seven languages (2026 matched corpus).
 
@@ -2213,7 +2260,7 @@ def export_rules():
     """
     pack = {
         "schema": "anti-ai-slop-rules/1",
-        "version": "1.24.0",
+        "version": "1.25.0",
         "code_checks": {"mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately", "findings": [{"rule": "code-peak-complexity", "threshold": "peak function complexity 20 or more"}, {"rule": "code-entrypoint-accumulation", "threshold": "main holds the peak at 20 or more"}, {"rule": "code-complexity-cluster", "threshold": "three or more functions at 20 or more"}], "ratio_rule": "complexity-share ratios dilute when trivial helpers are added and jump at the threshold line; absolutes (peak, counts at 10 and 20, entrypoint) decide, the ratio rides beside them", "basis": "SlopCodeBench dissection 2026: erosion ratio fell 0.82 to 0.49 while peak complexity climbed 18 to 32 with no function split; iterative runs write 20-30% more code at 2x cost, concentrating complexity in the entrypoint"},
         "structural_checks": {"basis": "register-controlled measurement 2026, 10 generated landing pages vs 8 pre-LLM human texts: labeled bullets 53-100% of bullets vs 0-11%, exactly-three lists 6.3-15.9 vs 0-2.0 per 1000 words, longest-run flow 0.19-0.41 vs 0.49-0.73 pooled percentile; 18 documents, demonstration not validation", "metrics": ["labeled_bullet_share with denominator", "fragment_sentence_share", "mean_longest_run_words", "sentences_clearing_10w_run_share", "comma_couplet_headings", "imperative_headings", "opening_identity_stated"], "rule": "shares require absolute counts beside density; under 4 bullets or 6 sentences no signal; first-person and lexical-diversity gaps collapsed under a register-matched baseline, so baselines stay adversarial"},
         "glossary_checks": {"mode": "--glossary GLOSSARY.md; lines of the form - canonical: competing, competing (table rows parse too)", "rule": "one concept keeps one canonical name across docs, comments, strings, and commit messages; competing hits gate because the glossary is the owner rule; a competing term with a real distinction gets its own entry, never a forced rename; quoted text and code stay exempt spans", "sarif_rule": "glossary-competing-term"},
@@ -2224,6 +2271,7 @@ def export_rules():
         "judge_limit": {"basis": "model judges agree with human slop labels at kappa 0.01-0.03, under-flag about fivefold, span extraction precision 0.14 recall 0.11 (Shaib et al., arXiv:2509.19163, rev. 2026-01-24)", "rule": "deterministic exit codes gate; model scores steer; severity and confidence stay separate axes"},
         "discrimination": {"basis": "pre-2020 engineering essays (32 documents) vs four 2026 models on the same topics (120 documents): strongest of ten named tells AUC 0.80 at 2.6x ratio, 78% of model documents inside the human range; infinite-ratio vocabulary set at AUC 0.55; three rules matched nothing on either side", "rule": "report ratio and separation together; a zero-match rule carries no signal and its score is arithmetic; fingerprint thresholds fixed before counting"},
         "context_contamination": {"basis": "a style ban in an auto-loaded project instruction file moved one model from 6.10 to 0.00 dashes per 1000 words, larger than the human-machine gap in the same study", "rule": "record loaded context in any output measurement; keep contaminated runs labeled; a house filter catches house-voice deviation, not authorship"},
+        "device_budget_checks": {"classes": ["negation_openers", "contrast_frames", "two_fragment_headings", "colon_reveals", "self_answered_questions"], "budget": "one use per class per 1000 words, minimum one", "rule": "excess of 4 or more across at least two classes is device_over_budget; one deliberate device is voice, the same device stamped across a piece is a template"},
         "position_checks": {"metrics": ["em_dash_opening_zone", "em_dash_body", "em_dash_body_per_500"], "rule": "dashes in the first 100 characters (datelines, bylines) count separately; the em_dash_density sign class follows the body rate"},
         "base_rate": {"basis": "15,594 pre-ChatGPT student essays vs 600 model essays on matched prompts (2026): at least one core sign in 13.4% of student essays vs 15.0% of model essays; two or more distinct core signs in 0.3% vs 2.0%", "rule": "a tell at the matched population's base rate never flags; count distinct sign classes and require lift over the population baseline"},
         "reference_checks": {"doi_shape": "10.<4-9 digits>/<suffix>", "arxiv_shape": "arXiv:YYMM.NNNNN", "isbn13": "checksum validated", "offline_only": False, "online": {"flag": "--online", "sources": ["crossref (authoritative metadata)", "openalex (coverage, retraction flag)", "doi handle API (existence)", "arxiv API"], "title_match_thresholds": {"verified": 0.90, "possible_match": 0.75}, "statuses": ["verified", "possible_match", "mismatch", "needs_correction", "resolved", "not_found", "check_failed"], "rule": "a failed source is named and never counts as fabrication; entries without identifiers get no fabrication verdict"}, "note": "shape decides nothing about resolution; without --online the report states resolution was not checked"},
@@ -2373,6 +2421,7 @@ def main():
         "cross_language": cross_language(text),
         "structural": structural_stats(text),
         "defensive": defensive_stats(text),
+        "device_budget": device_budget(text),
         "artifacts": artifacts(text),
         "paragraphs": paragraphs(text),
         "degenerate": degenerate(text),
@@ -2545,6 +2594,7 @@ def main():
         print(f"cross-language habits: {report['cross_language']}")
         print(f"structural: {report['structural']}")
         print(f"defensive: {report['defensive']}")
+        print(f"device budget: {report['device_budget']}")
         if "glossary" in report:
             g = report["glossary"]
             print(f"glossary: {g['entries']} entries, "

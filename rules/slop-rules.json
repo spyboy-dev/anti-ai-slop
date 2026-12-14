@@ -1,6 +1,6 @@
 {
   "schema": "anti-ai-slop-rules/1",
-  "version": "1.24.0",
+  "version": "1.25.0",
   "code_checks": {
     "mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately",
     "findings": [
@@ -82,6 +82,17 @@
   "context_contamination": {
     "basis": "a style ban in an auto-loaded project instruction file moved one model from 6.10 to 0.00 dashes per 1000 words, larger than the human-machine gap in the same study",
     "rule": "record loaded context in any output measurement; keep contaminated runs labeled; a house filter catches house-voice deviation, not authorship"
+  },
+  "device_budget_checks": {
+    "classes": [
+      "negation_openers",
+      "contrast_frames",
+      "two_fragment_headings",
+      "colon_reveals",
+      "self_answered_questions"
+    ],
+    "budget": "one use per class per 1000 words, minimum one",
+    "rule": "excess of 4 or more across at least two classes is device_over_budget; one deliberate device is voice, the same device stamped across a piece is a template"
   },
   "position_checks": {
     "metrics": [

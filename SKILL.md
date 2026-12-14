@@ -929,6 +929,18 @@ those at their 2023 rates is expired evidence under the
 tell-expiry pattern, and editing them out of human text
 that carries them naturally is over-correction.
 
+**Device-budget pattern.** A rhetorical device earns one
+use; stamped across a piece it becomes the template.
+Negation openers, contrast frames, two-fragment headings,
+colon reveals, and self-answered questions each carry a
+budget of one use per 1,000 words in the checker, and
+excess across at least two classes is the finding. One
+deliberate device is voice under the sterility pattern.
+A short page spending every device at once has no voice,
+only inventory. Cutting to budget keeps the strongest
+instance and states the rest plainly; rotating to a fresh
+device to stay under each cap is cap-gaming.
+
 ## Common sense tests
 
 - **Reader model.** Assume a competent reader. Anything they derive

@@ -1,0 +1,4 @@
+# Export notes
+The export writes one CSV per table into the folder you pick. A run on the March dataset produced 14 files and took 38 seconds on the office laptop.
+No account is needed for local exports. Scheduled exports need the service token from the settings page, and the log records the token name, never its value.
+Failures stop at the table that failed. Earlier tables stay on disk, and rerunning skips tables whose checksum already matches.

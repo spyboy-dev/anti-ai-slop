@@ -35,6 +35,13 @@ governs claims.
   exists because generated text dislikes stopping. Cut it and let
   the last fact stand.
 
+**Device budget.** Headlines and sections share one
+budget per device class (negation openers, contrast
+frames, two-fragment headings, colon reveals,
+self-answered questions): one use per 1,000 words, excess
+across two or more classes flags. Keep the strongest
+instance; state the rest as plain claims with their facts.
+
 ## Social patterns
 
 - Hashtag stacks appended instead of integrated or omitted.
