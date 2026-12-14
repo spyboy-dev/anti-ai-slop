@@ -82,6 +82,9 @@
     "The checker flagged the dash in my news dateline, is that slop?",
     "Every heading on this page is two fragments and every section opens with No, audit it",
     "This copy uses every rhetorical trick once, is that over the limit?",
-    "Check whether this install command actually works before we publish it"
+    "Check whether this install command actually works before we publish it",
+    "This card is nested three boxes deep, is that structure or furniture?",
+    "The button does nothing when clicked but looks finished, audit it",
+    "Nobody recorded why these animations exist, check the motion"
   ]
 }

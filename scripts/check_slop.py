@@ -1359,6 +1359,79 @@ def ui_scan(text, design_md_text=None):
                                 f"{lengths[2]:g}px-blur shadow; elevation "
                                 "declared twice"})
     stats["ghost_cards"] = ghosts
+    # Nested boxes: boxed layers stacked inside boxed layers.
+    # A layer earns its border when it groups, separates, or
+    # carries state; three boxed ancestors deep, the inner
+    # layers are furniture hiding a flat hierarchy. Boxed is
+    # read from class names and utility combos in source.
+    boxed_re = re.compile(
+        r"\b(?:card|panel|box|tile)\b|"
+        r"(?=.*\bborder\b)(?=.*\brounded(?:-\w+)?\b)|"
+        r"(?=.*\bborder\b)(?=.*\bshadow(?:-\w+)?\b)", re.I)
+    void_tags = {"br", "hr", "img", "input", "meta", "link",
+                 "source", "wbr", "col", "area", "base", "embed",
+                 "track", "param"}
+    stack = []
+    max_box_depth = 0
+    nested_chains = 0
+    for m in re.finditer(
+            r"<(/?)([a-zA-Z][\w.-]*)((?:[^>\"']|\"[^\"]*\"|'[^']*')*?)(/?)>",
+            text):
+        closing, tag, attrs, self_close = (
+            m.group(1), m.group(2).lower(), m.group(3), m.group(4))
+        if closing:
+            for i in range(len(stack) - 1, -1, -1):
+                if stack[i][0] == tag:
+                    del stack[i:]
+                    break
+            continue
+        cls = re.search(r"class(?:Name)?\s*=\s*[\"'{]([^\"'}]*)", attrs)
+        boxed = bool(cls and boxed_re.search(cls.group(1)))
+        depth = sum(1 for _, b in stack if b) + (1 if boxed else 0)
+        if boxed:
+            max_box_depth = max(max_box_depth, depth)
+            if depth >= 3:
+                nested_chains += 1
+                line = text.count("\n", 0, m.start()) + 1
+                if not waived("nested-box", line):
+                    findings.append({
+                        "rule": "nested-box", "line": line,
+                        "evidence": f"boxed layer {depth} deep "
+                                    "(check: remove a layer; if "
+                                    "nothing is lost it was "
+                                    "furniture)"})
+        if not self_close and tag not in void_tags:
+            stack.append((tag, boxed))
+    stats["max_box_depth"] = max_box_depth
+    stats["nested_box_chains"] = nested_chains
+    # Placebo controls: a handler that changes nothing the
+    # user can observe. Empty bodies, null/undefined returns,
+    # and log-only handlers ship a control that lies about
+    # being wired. A disabled control with a stated reason
+    # and a labeled prototype stand; a live-looking no-op
+    # does not.
+    placebo = 0
+    for pat in (r"on(?:Click|Change|Submit|Press)\s*=\s*\{\s*"
+                r"(?:\([^)]*\)|[a-zA-Z_$][\w$]*)\s*=>\s*"
+                r"(?:\{\s*\}|null|undefined|void\s+0)\s*\}",
+                r"on(?:Click|Change|Submit|Press)\s*=\s*\{\s*"
+                r"(?:\([^)]*\)|[a-zA-Z_$][\w$]*)\s*=>\s*"
+                r"(?:\{\s*console\.(?:log|debug|info)\([^)]*\)\s*;?\s*\}"
+                r"|console\.(?:log|debug|info)\([^)]*\))\s*\}",
+                r"on(?:click|change|submit)\s*=\s*[\"']\s*"
+                r"(?:return\s+false;?|void\(0\);?|javascript:void\(0\))\s*[\"']",
+                r"href\s*=\s*[\"']javascript:void\(0\)[\"']"):
+        for m in re.finditer(pat, text):
+            placebo += 1
+            line = text.count("\n", 0, m.start()) + 1
+            if not waived("placebo-control", line):
+                findings.append({
+                    "rule": "placebo-control", "line": line,
+                    "evidence": "control handler changes nothing "
+                                "observable (check: wire it, "
+                                "disable it with a reason, or "
+                                "remove it)"})
+    stats["placebo_controls"] = placebo
     stale = [w for w in waivers if not w["used"]]
     return {"findings": findings, "stats": stats, "stale_waivers": stale,
             "contrast_pairs": pairs,

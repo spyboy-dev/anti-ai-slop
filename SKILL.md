@@ -614,7 +614,51 @@ is geometric sans) is convergence with the sign flipped.
 The direction names the surface, audience, and visual
 language from the product's own materials, states which
 default and which opposite were excluded, and holds at
-least one choice neither shape predicts.
+least one choice neither shape predicts. Exclusion needs
+memory: recent direction choices (palette, typeface,
+layout device, signature detail) are recorded and kept
+out of the next surface, because a direction picked from
+habit converges on the last project even when it avoids
+the category. A named user style or an existing design
+system outranks the exclusion; the record then keeps the
+device and the motion, not the look.
+
+**Nested-box pattern.** A boxed layer earns its border
+when it groups, separates, or carries state. Card inside
+panel inside card, each layer adding border, radius, and
+padding, hides a flat hierarchy behind furniture: the
+depth reads as structure the content does not have. The
+flatten test decides: remove one layer, and if grouping,
+separation, and state survive, the layer was decoration.
+Genuinely nested data (a comment thread, a tree, a quoted
+record) earns its depth because the nesting is the
+information. The UI scan counts boxed depth in source;
+three boxed layers deep is a finding.
+
+**Placebo-control pattern.** A control whose handler
+changes nothing the user can observe is a claim the
+surface does not keep: an empty handler, a log-only
+handler, a toggle that flips only its own class, a link
+to nowhere. It passes a visual review and fails the
+first click, and a delivery gate that counts controls
+without exercising them certifies the lie. Every shipped
+control names its effect and the effect is exercised or
+named unexercised. An unimplemented control is removed,
+disabled with the reason stated, or labeled a prototype;
+it is never shipped live-looking. The UI scan flags
+empty, null-returning, and log-only handlers in source.
+
+**Motion-ledger pattern.** Motion that nobody recorded
+cannot be audited. Each animation and transition on a
+surface is entered in a ledger with its trigger, its
+purpose (state, hierarchy, or feedback), and its
+reduced-motion path; motion found in the render with no
+ledger entry is a finding, and a ledger entry with no
+motion is stale. Design-system micro-interactions are
+recorded once at the system level, not per instance.
+The ledger is what makes uniform hover recipes, entrance
+walls, and untriggered motion countable instead of
+arguable.
 
 **Technical-span pattern.** Some spans are load-bearing, not
 prose: fenced and inline code, URLs, file paths, commands,

@@ -226,6 +226,24 @@ explain is taste drift.
   every card and tile, motion as wallpaper. Motion marks state
   or hierarchy; one recipe everywhere marks neither. The UI scan
   counts repeated hover-scale utilities as evidence.
+- **Nested boxes:** card inside panel inside card, each layer
+  adding border, radius, and padding over a flat hierarchy.
+  Apply the flatten test per layer: remove it, and if grouping,
+  separation, and state survive, it was furniture. Nested data
+  (threads, trees, quoted records) earns depth; decoration does
+  not. The UI scan reports boxed depth of three or more.
+- **Placebo controls:** a button, toggle, or link whose handler
+  changes nothing observable (empty, log-only, self-flipping,
+  pointing nowhere). Wire it, disable it with the reason stated,
+  label it a prototype, or remove it. A gate that counts
+  controls without exercising them certifies the lie; the audit
+  exercises each control or names it unexercised. The UI scan
+  flags empty, null-returning, and log-only handlers.
+- **Motion ledger:** every animation and transition recorded
+  with trigger, purpose, and reduced-motion path before the
+  surface ships. Motion in the render with no entry is a
+  finding; an entry with no motion is stale and removed.
+  System-level micro-interactions are recorded once.
 - **Stock AI iconography:** sparkle and wand glyphs standing in
   for "AI" on every generated feature. Name the function with
   the product's own icon set or none; a glyph that means

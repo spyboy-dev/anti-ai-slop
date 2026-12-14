@@ -229,6 +229,16 @@
       "file": "clean-device-01.txt",
       "label": "clean",
       "mode": "text"
+    },
+    {
+      "file": "slop-nested-01.html",
+      "label": "slop",
+      "mode": "ui"
+    },
+    {
+      "file": "clean-nested-01.html",
+      "label": "clean",
+      "mode": "ui"
     }
   ]
 }

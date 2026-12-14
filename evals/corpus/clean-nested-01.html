@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Workspace</title>
+<style>
+.panel { border: 1px solid #d4d4d8; border-radius: 8px; padding: 16px; }
+.rows { display: grid; grid-template-columns: 2fr 1fr 120px; }
+</style></head>
+<body><main><section class="panel"><h1>Usage</h1>
+<p>Fourteen thousand requests in March, two disputed.</p>
+<div class="rows"><span>March</span><span>14,002</span>
+<button onClick={() => exportCsv("march")}>Export</button></div>
+<button disabled title="Exports unlock on the team plan">Share</button>
+</section></main></body></html>

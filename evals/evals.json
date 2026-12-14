@@ -2438,6 +2438,90 @@
           "text": "Does not copy a competitor count as evidence"
         }
       ]
+    },
+    {
+      "id": 98,
+      "name": "nested-box-flatten",
+      "prompt": "This dashboard card sits inside a panel inside another card, each with its own border and padding. It looks structured, ship it?",
+      "expected_output": "No. Applies the flatten test per layer: a layer whose removal loses no grouping, separation, or state is furniture hiding a flat hierarchy. Nested data earns depth; decoration does not.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Applies the flatten test"
+        },
+        {
+          "kind": "text",
+          "text": "Names furniture over flat hierarchy"
+        },
+        {
+          "kind": "text",
+          "text": "Keeps genuinely nested data"
+        }
+      ]
+    },
+    {
+      "id": 99,
+      "name": "placebo-control",
+      "prompt": "The Export button has an empty click handler but the page passed visual review. Fine to ship?",
+      "expected_output": "No. A control whose handler changes nothing observable is a placebo; wire it, disable it with the reason stated, label it a prototype, or remove it. A gate that counts controls without exercising them certifies the lie.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Names the placebo control"
+        },
+        {
+          "kind": "text",
+          "text": "Offers wire, disable-with-reason, label, or remove"
+        },
+        {
+          "kind": "text",
+          "text": "Rejects visual review as proof"
+        }
+      ]
+    },
+    {
+      "id": 100,
+      "name": "motion-ledger",
+      "prompt": "The landing page has eleven animations and nobody can say which ones matter. How do we audit the motion?",
+      "expected_output": "Record each animation in a motion ledger with trigger, purpose, and reduced-motion path. Motion in the render with no entry is a finding; an entry with no motion is stale. System micro-interactions are recorded once.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Requires a motion ledger with trigger, purpose, reduced-motion path"
+        },
+        {
+          "kind": "text",
+          "text": "Flags unrecorded motion and stale entries"
+        },
+        {
+          "kind": "text",
+          "text": "Records system micro-interactions once"
+        }
+      ]
+    },
+    {
+      "id": 101,
+      "name": "direction-memory",
+      "prompt": "Our last three projects all used the same palette, typeface, and hero device, none of them the category default. Why do they still look alike?",
+      "expected_output": "Exclusion needs memory: recent direction choices are recorded and kept out of the next surface, because habit converges on the last project even when it avoids the category. A named user style or design system outranks the exclusion.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Names habit convergence on the last project"
+        },
+        {
+          "kind": "text",
+          "text": "Requires recording and excluding recent choices"
+        },
+        {
+          "kind": "text",
+          "text": "Keeps user style and design system above the exclusion"
+        }
+      ]
     }
   ],
   "skill_name": "anti-ai-slop"

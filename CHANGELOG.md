@@ -1,5 +1,46 @@
 # Changelog
 
+## 1.26.0 (2026-12-15)
+
+- Nested-box pattern: a boxed layer earns its border when
+  it groups, separates, or carries state; card inside
+  panel inside card hides a flat hierarchy behind
+  furniture. The flatten test decides per layer, and
+  genuinely nested data keeps its depth. check_slop.py
+  counts boxed depth in source (card/panel/box/tile
+  classes, or border with rounded or shadow utilities)
+  and flags depth of three or more as nested-box.
+- Placebo-control pattern: a control whose handler
+  changes nothing observable passes visual review and
+  fails the first click. Every shipped control names its
+  effect and is exercised or named unexercised; an
+  unimplemented control is removed, disabled with the
+  reason stated, or labeled a prototype. The UI scan
+  flags empty, null-returning, and log-only handlers.
+- Motion-ledger pattern: each animation and transition
+  is recorded with trigger, purpose, and reduced-motion
+  path; motion with no entry is a finding and an entry
+  with no motion is stale, so uniform recipes and
+  untriggered motion become countable.
+- Anti-convergence gains memory: recent direction
+  choices are recorded and kept out of the next surface,
+  because habit converges on the last project even when
+  it avoids the category default. A named user style or
+  design system outranks the exclusion.
+- Corpus grows to 45 fixtures (nested pair: depth-three
+  boxes and three placebo handlers flagged, the flat
+  panel with a wired handler and a reasoned disabled
+  control at zero); gates hold at recall 1.0, precision
+  1.0, zero false positives. Evals grow to 101 cases
+  (nested-box flatten, placebo control, motion ledger,
+  direction memory). Iteration 26: 408 assertions total,
+  new-case 12/12 (self-graded under the self-scorer
+  pattern); nested and placebo evidence comes from the
+  checker on fixtures. Trigger queries: 72 should, 11
+  should-not. The rule pack records the nested-box and
+  placebo-control checks at 1.26.0. Package and plugin
+  versions synced.
+
 ## 1.25.0 (2026-12-14)
 
 - Device-budget pattern: a rhetorical device earns one
