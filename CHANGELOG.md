@@ -1,5 +1,45 @@
 # Changelog
 
+## 1.23.0 (2026-12-14)
+
+- Qualifier pattern: a qualifier beside a number is part
+  of the fact. Keeping the figure while dropping its bound
+  or approximation strengthens the claim; adding one invents
+  caution or precision. check_slop.py --source now compares
+  qualifier-plus-number pairs normalized by class (maximum,
+  minimum, greater, less, approximate), so a synonym swap
+  preserving the bound stands. Lost or added pairs gate the
+  exit code and land in SARIF as qualifier-changed. Corpus
+  grows to 39 fixtures (qualifier pair: 4 lost qualifiers
+  flagged, the synonym-preserving rewrite at zero); gates
+  hold at recall 1.0, precision 1.0, zero false positives.
+- Fake-requirement pattern: slop enters before drafting
+  when the requirement is invented. Each requirement names
+  its requester, measured need, or failure case; mid-task
+  drop-ins park in writing; checkpoint review with fresh
+  context asks where each side hallucinates; rigor scales
+  to the data handled; a mistake returning twice becomes a
+  rule, a type, or a boundary.
+- Rule-applicability pattern: every rule states where it
+  applies, what it assumes, and where it stops. Advisory
+  by default, gating only with measured support or the
+  owner's own rule. Measured checks state their
+  compositing; a ratio with no named background is
+  unmeasured.
+- UI gains the transformation blueprint: before-to-after
+  token translation, prioritized file-level steps, and
+  acceptance criteria suppression cannot meet; perceptual
+  contrast rides beside the WCAG ratio where polarity
+  matters, with the deciding metric named.
+- Evals grow to 89 cases (qualifier fidelity, fake
+  requirement, rule applicability, transformation
+  blueprint). Iteration 23: 366 assertions total, new-case
+  16/16 (self-graded under the self-scorer pattern);
+  qualifier evidence comes from the checker on fixtures.
+  Trigger queries: 63 should, 11 should-not. The rule pack
+  records the qualifier checks at 1.23.0. Package and
+  plugin versions synced.
+
 ## 1.22.0 (2026-12-14)
 
 - Anchoring-quarantine pattern: a detector list read first

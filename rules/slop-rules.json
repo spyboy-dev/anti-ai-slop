@@ -1,6 +1,6 @@
 {
   "schema": "anti-ai-slop-rules/1",
-  "version": "1.22.0",
+  "version": "1.23.0",
   "code_checks": {
     "mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately",
     "findings": [
@@ -52,6 +52,17 @@
       "table rows"
     ],
     "rule": "technical spans survive a prose edit verbatim; a missing span gates the exit code and lands in SARIF as technical-span-missing; edit intensity scales prose only"
+  },
+  "qualifier_checks": {
+    "mode": "--source rewrite comparison",
+    "classes": [
+      "max (up to/at most/no more than, or fewer/less)",
+      "min (at least/no less than, or more)",
+      "gt (more than/over/greater than)",
+      "lt (less than/fewer than/under)",
+      "approx (about/around/roughly/approximately/nearly/almost/circa)"
+    ],
+    "rule": "a qualifier beside a number is part of the fact; losing or adding one gates the exit code and lands in SARIF as qualifier-changed; synonyms inside one class do not flag"
   },
   "directionality_checks": {
     "rule": "four or more physical left/right properties with no logical properties flags physical-direction; logical properties mirror under RTL",

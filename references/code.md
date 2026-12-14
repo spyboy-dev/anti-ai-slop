@@ -522,3 +522,23 @@ narrow, or was gamed.
 - **Try-import fallbacks.** An import wrapped in try/except that silently substitutes a stub, a vendored copy, or a no-op when the real dependency is missing converts a deployment error into wrong behavior. The fallback stands only when the substituted path is tested and the degradation is named in output. Attribute-probing chains (`getattr` ladders walking optional shapes) are the same hedge inside a function: probe the boundary once, parse, then use the value directly.
 - **One pattern-class per commit.** Cleanup lands one slop class at a time, each commit passing the full suite, so a regression names its class. A cleanup commit mixing narration comments, dead code, and abstraction removal cannot be bisected and cannot be reverted in part.
 - **Justified is exempt.** Severity grades a finding from absent through present-but-justified to architecture-breaking. A justified pattern (a broad except at a process boundary that logs and exits, a single-implementation interface at a plugin seam) is recorded as exempt with its reason and is not touched in later passes; re-flagging exempt findings every run is audit non-convergence.
+
+## Fake requirements
+
+- **Requirement provenance.** A feature, abstraction, or
+  control with no requester, measured need, or failure case
+  is a fake requirement. It is cut or parked before it earns
+  code, however clean the implementation would be. A feature
+  clicked once on install day and never again is the cost
+  shape.
+- **Mid-build drop-ins.** An idea arriving mid-task that
+  derails the current goal is written down and parked, not
+  built. The checkpoint review, run with fresh context, asks
+  which requirements are fake, where friction sits, and where
+  each side is hallucinating.
+- **Right-sized rigor.** A short screen up front decides how
+  much security and verification the project earns, scaled to
+  the data it handles. Local gates catch slips, not deliberate
+  bypasses; tamper resistance lives in protected-branch CI.
+  A mistake that returns twice becomes a lint rule, a type,
+  or an architecture boundary.

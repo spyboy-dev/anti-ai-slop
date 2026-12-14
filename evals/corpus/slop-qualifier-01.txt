@@ -1,0 +1,1 @@
+The export holds 40 files and runs in 12 seconds. 3 retries happen before the job is marked failed, and 900 rows are checked each night.

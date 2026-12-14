@@ -409,3 +409,17 @@ behind its repetition:
   blur or more declares elevation twice. One of the two
   carries the surface; the checker flags rules carrying
   both.
+
+## Transformation blueprint
+
+An audit that ends in taste suggestions changes nothing. The
+fix plan is a blueprint: a before-to-after table mapping each
+detected class, literal, and off-grid value to its exact token
+replacement, prioritized steps naming file and line, and
+acceptance criteria that cannot be met by suppressing rules
+or dropping accessible states. One direction is the token
+source of truth; two archetypes blended is convergence with
+extra steps. Perceptual contrast (APCA lightness contrast)
+rides beside the WCAG ratio where polarity matters, because
+the ratio alone misjudges light text on dark surfaces; the
+report names which metric decided.

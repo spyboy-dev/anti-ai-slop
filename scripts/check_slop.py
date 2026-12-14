@@ -886,6 +886,35 @@ def rewrite_delta(text, source_text):
         return span in text
     missing_spans = [{"kind": k, "span": s[:120]}
                      for k, s in src_spans if not span_present(k, s)]
+    # A qualifier beside a number is part of the fact:
+    # keeping the figure while dropping its bound or
+    # approximation changes the claim, and adding one the
+    # source never made invents precision or caution.
+    # Synonyms normalize to one class so a wording swap
+    # that preserves the bound does not flag.
+    qualifier_classes = {
+        "up to": "max", "at most": "max", "no more than": "max",
+        "at least": "min", "no less than": "min",
+        "more than": "gt", "over": "gt", "greater than": "gt",
+        "less than": "lt", "fewer than": "lt", "under": "lt",
+        "about": "approx", "around": "approx", "roughly": "approx",
+        "approximately": "approx", "nearly": "approx",
+        "almost": "approx", "circa": "approx",
+    }
+    qual_re = re.compile(
+        r"\b(" + "|".join(sorted(qualifier_classes, key=len, reverse=True))
+        + r")\s+(\d+(?:[.,]\d+)?%?)", re.I)
+    suffix_re = re.compile(r"(\d+(?:[.,]\d+)?%?)\s+or\s+(more|fewer|less)\b", re.I)
+    def qualifier_pairs(t):
+        pairs = [f"{qualifier_classes[m.group(1).lower()]} {m.group(2)}"
+                 for m in qual_re.finditer(t)]
+        pairs += [f"{'min' if m.group(2).lower() == 'more' else 'max'} {m.group(1)}"
+                  for m in suffix_re.finditer(t)]
+        return pairs
+    from collections import Counter
+    src_q, draft_q = Counter(qualifier_pairs(source_text)), Counter(qualifier_pairs(text))
+    qualifiers_lost = sorted((src_q - draft_q).elements())
+    qualifiers_added = sorted((draft_q - src_q).elements())
     draft_grams, source_grams = fourgrams(text), fourgrams(source_text)
     shared_share = (round(len(draft_grams & source_grams) / len(draft_grams), 3)
                     if draft_grams else None)
@@ -899,6 +928,9 @@ def rewrite_delta(text, source_text):
             "technical_spans_source": len(src_spans),
             "technical_spans_missing": missing_spans[:20],
             "technical_span_missing_count": len(missing_spans),
+            "qualifiers_lost": qualifiers_lost[:20],
+            "qualifiers_added": qualifiers_added[:20],
+            "qualifier_change_count": len(qualifiers_lost) + len(qualifiers_added),
             "edit_trajectory": {
                 "entropy_delta": round(d["word_entropy"] - s["word_entropy"], 2),
                 "lexical_density_delta": round(d["lexical_density"] - s["lexical_density"], 3),
@@ -2178,12 +2210,13 @@ def export_rules():
     """
     pack = {
         "schema": "anti-ai-slop-rules/1",
-        "version": "1.22.0",
+        "version": "1.23.0",
         "code_checks": {"mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately", "findings": [{"rule": "code-peak-complexity", "threshold": "peak function complexity 20 or more"}, {"rule": "code-entrypoint-accumulation", "threshold": "main holds the peak at 20 or more"}, {"rule": "code-complexity-cluster", "threshold": "three or more functions at 20 or more"}], "ratio_rule": "complexity-share ratios dilute when trivial helpers are added and jump at the threshold line; absolutes (peak, counts at 10 and 20, entrypoint) decide, the ratio rides beside them", "basis": "SlopCodeBench dissection 2026: erosion ratio fell 0.82 to 0.49 while peak complexity climbed 18 to 32 with no function split; iterative runs write 20-30% more code at 2x cost, concentrating complexity in the entrypoint"},
         "structural_checks": {"basis": "register-controlled measurement 2026, 10 generated landing pages vs 8 pre-LLM human texts: labeled bullets 53-100% of bullets vs 0-11%, exactly-three lists 6.3-15.9 vs 0-2.0 per 1000 words, longest-run flow 0.19-0.41 vs 0.49-0.73 pooled percentile; 18 documents, demonstration not validation", "metrics": ["labeled_bullet_share with denominator", "fragment_sentence_share", "mean_longest_run_words", "sentences_clearing_10w_run_share", "comma_couplet_headings", "imperative_headings", "opening_identity_stated"], "rule": "shares require absolute counts beside density; under 4 bullets or 6 sentences no signal; first-person and lexical-diversity gaps collapsed under a register-matched baseline, so baselines stay adversarial"},
         "glossary_checks": {"mode": "--glossary GLOSSARY.md; lines of the form - canonical: competing, competing (table rows parse too)", "rule": "one concept keeps one canonical name across docs, comments, strings, and commit messages; competing hits gate because the glossary is the owner rule; a competing term with a real distinction gets its own entry, never a forced rename; quoted text and code stay exempt spans", "sarif_rule": "glossary-competing-term"},
         "matched_baseline": {"basis": "112 repositories, 335,963 pull requests, within-repository matched-size comparison (December 2026): pooled add-only/test/suppression gaps shrank to a median 1.1 points or vanished within repositories; suppression 0.54 per 1000 added lines both sides", "rule": "compare inside the unit that sets the base rate before pooling; no provenance signal means unknown, not human; counts are not quality, read sampled instances; dead-code counts state registration and override filters"},
         "technical_span_checks": {"mode": "--source rewrite comparison", "spans": ["fenced code", "inline code", "urls", "headings", "table rows"], "rule": "technical spans survive a prose edit verbatim; a missing span gates the exit code and lands in SARIF as technical-span-missing; edit intensity scales prose only"},
+        "qualifier_checks": {"mode": "--source rewrite comparison", "classes": ["max (up to/at most/no more than, or fewer/less)", "min (at least/no less than, or more)", "gt (more than/over/greater than)", "lt (less than/fewer than/under)", "approx (about/around/roughly/approximately/nearly/almost/circa)"], "rule": "a qualifier beside a number is part of the fact; losing or adding one gates the exit code and lands in SARIF as qualifier-changed; synonyms inside one class do not flag"},
         "directionality_checks": {"rule": "four or more physical left/right properties with no logical properties flags physical-direction; logical properties mirror under RTL", "stats": ["physical_direction_properties", "logical_direction_properties"]},
         "judge_limit": {"basis": "model judges agree with human slop labels at kappa 0.01-0.03, under-flag about fivefold, span extraction precision 0.14 recall 0.11 (Shaib et al., arXiv:2509.19163, rev. 2026-01-24)", "rule": "deterministic exit codes gate; model scores steer; severity and confidence stay separate axes"},
         "base_rate": {"basis": "15,594 pre-ChatGPT student essays vs 600 model essays on matched prompts (2026): at least one core sign in 13.4% of student essays vs 15.0% of model essays; two or more distinct core signs in 0.3% vs 2.0%", "rule": "a tell at the matched population's base rate never flags; count distinct sign classes and require lift over the population baseline"},
@@ -2408,6 +2441,8 @@ def main():
             + report["packages"].get("online_finding_count", 0)
             + report.get("rewrite_delta", {}).get(
                 "technical_span_missing_count", 0)
+            + report.get("rewrite_delta", {}).get(
+                "qualifier_change_count", 0)
         )
 
     total_hits += report.get("glossary", {}).get("competing_count", 0)
@@ -2447,6 +2482,12 @@ def main():
             results.append(("technical-span-missing", 1,
                             f"{c['kind']} span from source missing in draft: "
                             f"{c['span']}"))
+        for q in report.get("rewrite_delta", {}).get("qualifiers_lost", []):
+            results.append(("qualifier-changed", 1,
+                            f"qualifier lost in rewrite: {q}"))
+        for q in report.get("rewrite_delta", {}).get("qualifiers_added", []):
+            results.append(("qualifier-changed", 1,
+                            f"qualifier added in rewrite: {q}"))
         for c in report["packages"].get("online_checks", []):
             if c["status"] in ("not_found", "suspicious_new"):
                 results.append((f"package-{c['status'].replace('_', '-')}",
@@ -2516,6 +2557,8 @@ def main():
                   f"shared wording share {rd['shared_wording_share']}, "
                   f"technical spans {rd['technical_spans_source']} in source, "
                   f"{rd['technical_span_missing_count']} missing, "
+                  f"qualifiers lost {rd['qualifiers_lost']}, "
+                  f"added {rd['qualifiers_added']}, "
                   f"edit trajectory entropy {rd['edit_trajectory']['entropy_delta']}, "
                   f"lexical density {rd['edit_trajectory']['lexical_density_delta']}")
         print(f"degenerate: {report['degenerate']}")

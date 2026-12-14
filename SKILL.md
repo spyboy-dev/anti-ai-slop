@@ -837,6 +837,45 @@ the finding. Content truncated to hold the uniform shape
 is the sharp case: the content was written, then hidden, so
 the grid would stay even.
 
+**Qualifier pattern.** A qualifier beside a number is part of
+the fact. Keeping the figure while dropping its bound or
+approximation strengthens the claim; adding a bound the source
+never made invents caution or precision. The fidelity pass
+compares qualifier-plus-number pairs, normalized by class
+(maximum, minimum, greater, less, approximate) so a synonym
+swap preserving the bound stands. The checker reports lost
+and added pairs under `--source` and gates on them
+(qualifier-changed in SARIF), because a number-only comparison
+passes a rewrite that quietly changed what the number commits
+to.
+
+**Fake-requirement pattern.** Slop enters before drafting when
+the requirement itself is invented: a feature nobody asked
+for, a scale nobody measured, a security control for data the
+project never handles. Each requirement names its requester,
+its measured need, or its failure case before it earns code,
+copy, or a section. A mid-task idea that derails the current
+goal is parked in writing, not built; agreement is not
+evidence. At checkpoints a fresh-context reviewer asks where
+the work hallucinates and where the request does, because the
+human side invents requirements as readily as the model
+invents facts. Rigor scales to what the artifact handles: a
+ten-second screen decides whether deeper checks run, and a
+mistake that returns twice becomes a deterministic rule, a
+type, or a boundary instead of another patch.
+
+**Rule-applicability pattern.** Every rule states where it
+applies, what it assumes, and where it stops, the way
+accessibility rules carry applicability and limits. A rule
+with no stated boundary flags its own false positives as
+findings. Severity follows the dose: advisory by default,
+gating only where measurement or the owner's own rule
+supports a gate, and a warning is an alarm to inspect, not a
+verdict. Contrast and other measured checks state their
+compositing: translucent text over a known background is
+composited explicitly before the ratio is computed, and a
+ratio with no named background is unmeasured, never assumed.
+
 ## Common sense tests
 
 - **Reader model.** Assume a competent reader. Anything they derive
@@ -915,7 +954,7 @@ verdict bands where they apply.
    rewrite delta, numbers present in the draft but not the
    source, and the share of four-word sequences the draft
    still shares with the source (the rebuild check), the
-   edit-trajectory deltas (entropy and lexical density
+   qualifier-plus-number pairs lost or added against the source, the edit-trajectory deltas (entropy and lexical density
    against the source), and every technical span (code, URLs, headings, table rows)
    the draft lost against the source. The
    distributional statistics include moving-average

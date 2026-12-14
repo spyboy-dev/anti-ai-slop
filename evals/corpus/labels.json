@@ -197,6 +197,18 @@
       "file": "clean-uniformity-01.html",
       "label": "clean",
       "mode": "ui"
+    },
+    {
+      "file": "slop-qualifier-01.txt",
+      "label": "slop",
+      "mode": "text",
+      "source": "qualifier-source.txt"
+    },
+    {
+      "file": "clean-qualifier-01.txt",
+      "label": "clean",
+      "mode": "text",
+      "source": "qualifier-source.txt"
     }
   ]
 }
