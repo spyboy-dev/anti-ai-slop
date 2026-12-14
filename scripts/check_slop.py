@@ -994,7 +994,10 @@ def slop_density(report, words):
                 "importance_phrases", "closer_phrases", "artifacts"):
         if report.get(key):
             classes.append(key)
-    if report["em_dash_per_500"] > 1:
+    # Position pattern: genre furniture (datelines, bylines) in
+    # the opening zone carries punctuation the body never
+    # chose. The sign class follows the body rate.
+    if report.get("em_dash_body_per_500", report["em_dash_per_500"]) > 1:
         classes.append("em_dash_density")
     if report["measured_tells"]["rather_than"]:
         classes.append("rather_than")
@@ -2210,7 +2213,7 @@ def export_rules():
     """
     pack = {
         "schema": "anti-ai-slop-rules/1",
-        "version": "1.23.0",
+        "version": "1.24.0",
         "code_checks": {"mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately", "findings": [{"rule": "code-peak-complexity", "threshold": "peak function complexity 20 or more"}, {"rule": "code-entrypoint-accumulation", "threshold": "main holds the peak at 20 or more"}, {"rule": "code-complexity-cluster", "threshold": "three or more functions at 20 or more"}], "ratio_rule": "complexity-share ratios dilute when trivial helpers are added and jump at the threshold line; absolutes (peak, counts at 10 and 20, entrypoint) decide, the ratio rides beside them", "basis": "SlopCodeBench dissection 2026: erosion ratio fell 0.82 to 0.49 while peak complexity climbed 18 to 32 with no function split; iterative runs write 20-30% more code at 2x cost, concentrating complexity in the entrypoint"},
         "structural_checks": {"basis": "register-controlled measurement 2026, 10 generated landing pages vs 8 pre-LLM human texts: labeled bullets 53-100% of bullets vs 0-11%, exactly-three lists 6.3-15.9 vs 0-2.0 per 1000 words, longest-run flow 0.19-0.41 vs 0.49-0.73 pooled percentile; 18 documents, demonstration not validation", "metrics": ["labeled_bullet_share with denominator", "fragment_sentence_share", "mean_longest_run_words", "sentences_clearing_10w_run_share", "comma_couplet_headings", "imperative_headings", "opening_identity_stated"], "rule": "shares require absolute counts beside density; under 4 bullets or 6 sentences no signal; first-person and lexical-diversity gaps collapsed under a register-matched baseline, so baselines stay adversarial"},
         "glossary_checks": {"mode": "--glossary GLOSSARY.md; lines of the form - canonical: competing, competing (table rows parse too)", "rule": "one concept keeps one canonical name across docs, comments, strings, and commit messages; competing hits gate because the glossary is the owner rule; a competing term with a real distinction gets its own entry, never a forced rename; quoted text and code stay exempt spans", "sarif_rule": "glossary-competing-term"},
@@ -2219,6 +2222,9 @@ def export_rules():
         "qualifier_checks": {"mode": "--source rewrite comparison", "classes": ["max (up to/at most/no more than, or fewer/less)", "min (at least/no less than, or more)", "gt (more than/over/greater than)", "lt (less than/fewer than/under)", "approx (about/around/roughly/approximately/nearly/almost/circa)"], "rule": "a qualifier beside a number is part of the fact; losing or adding one gates the exit code and lands in SARIF as qualifier-changed; synonyms inside one class do not flag"},
         "directionality_checks": {"rule": "four or more physical left/right properties with no logical properties flags physical-direction; logical properties mirror under RTL", "stats": ["physical_direction_properties", "logical_direction_properties"]},
         "judge_limit": {"basis": "model judges agree with human slop labels at kappa 0.01-0.03, under-flag about fivefold, span extraction precision 0.14 recall 0.11 (Shaib et al., arXiv:2509.19163, rev. 2026-01-24)", "rule": "deterministic exit codes gate; model scores steer; severity and confidence stay separate axes"},
+        "discrimination": {"basis": "pre-2020 engineering essays (32 documents) vs four 2026 models on the same topics (120 documents): strongest of ten named tells AUC 0.80 at 2.6x ratio, 78% of model documents inside the human range; infinite-ratio vocabulary set at AUC 0.55; three rules matched nothing on either side", "rule": "report ratio and separation together; a zero-match rule carries no signal and its score is arithmetic; fingerprint thresholds fixed before counting"},
+        "context_contamination": {"basis": "a style ban in an auto-loaded project instruction file moved one model from 6.10 to 0.00 dashes per 1000 words, larger than the human-machine gap in the same study", "rule": "record loaded context in any output measurement; keep contaminated runs labeled; a house filter catches house-voice deviation, not authorship"},
+        "position_checks": {"metrics": ["em_dash_opening_zone", "em_dash_body", "em_dash_body_per_500"], "rule": "dashes in the first 100 characters (datelines, bylines) count separately; the em_dash_density sign class follows the body rate"},
         "base_rate": {"basis": "15,594 pre-ChatGPT student essays vs 600 model essays on matched prompts (2026): at least one core sign in 13.4% of student essays vs 15.0% of model essays; two or more distinct core signs in 0.3% vs 2.0%", "rule": "a tell at the matched population's base rate never flags; count distinct sign classes and require lift over the population baseline"},
         "reference_checks": {"doi_shape": "10.<4-9 digits>/<suffix>", "arxiv_shape": "arXiv:YYMM.NNNNN", "isbn13": "checksum validated", "offline_only": False, "online": {"flag": "--online", "sources": ["crossref (authoritative metadata)", "openalex (coverage, retraction flag)", "doi handle API (existence)", "arxiv API"], "title_match_thresholds": {"verified": 0.90, "possible_match": 0.75}, "statuses": ["verified", "possible_match", "mismatch", "needs_correction", "resolved", "not_found", "check_failed"], "rule": "a failed source is named and never counts as fabrication; entries without identifiers get no fabrication verdict"}, "note": "shape decides nothing about resolution; without --online the report states resolution was not checked"},
         "compression_checks": {"basis": "syntactic compression measurement 2026 and register measurement (Reinhart et al., PNAS 2025): present participial clauses up to 5.3x human rate (d=1.38), that-clause subjects 2.6x, phrasal coordination 1.9x, nominalizations 1.5-2x", "metrics": ["participial_clauses", "participial_per_1000", "that_clause_subjects", "compression_cluster"], "rule": "candidates, not verdicts; restore optional words, finite clauses, and verbs where a competent writer would spend the extra tokens; conventional denominal verbs and field-natural nominal terms stand"},
@@ -2230,7 +2236,7 @@ def export_rules():
             "lists_of_three": {"pooled_ratio": 3.28, "held_in": "every model measured", "weight": "high"},
             "nominalization_density": {"pooled_ratio": 1.72, "weight": "low, cluster only"},
             "evaluative_rating": {"pooled_ratio": "highest current rates in 2026 family profiling (matters-because class 146x, dependable class 23x)", "weight": "high"},
-            "em_dash": {"per_model": "collapsed in the newest Claude release (2.92 to 0.015 per 1000 words) while total tells fell about 4%; over-represented only in English in the seven-language corpus", "weight": "model-split, never alone"},
+            "em_dash": {"per_model": "collapsed in the newest Claude release (2.92 to 0.015 per 1000 words) while total tells fell about 4%; over-represented only in English in the seven-language corpus; reversed by November 2026 across 16 kinds of writing (pre-ChatGPT humans 0.88 per 1000 words vs five chatbots 0.14, 4-15x each; most chatbot dashes in news datelines)", "weight": "reversed in current models, never alone; body rate decides, opening-zone furniture counted separately"},
             "lexical_diversity": {"per_model": "inverted between 2022 and 2026 generations; current models measure more diverse than matched humans", "weight": "reversed, never flag"},
             "chinese": {"per_model_spread": "up to 47x across five models; pooled rates are tendencies", "weight": "cluster only"},
             "refresh": "re-profile on each model-family release and at least quarterly",
@@ -2328,6 +2334,8 @@ def main():
     if lang == "zh":
         words = len(re.findall(r"[\u4e00-\u9fff]|[A-Za-z]+", text))
     em_dashes = text.count("\u2014")
+    em_dash_opening = text[:100].count("\u2014")
+    em_dash_body = em_dashes - em_dash_opening
     exclaims = text.count("!")
     report = {
         "file": path,
@@ -2339,6 +2347,9 @@ def main():
         "filler_adverbs": find_hits(text, FILLER_ADVERBS),
         "em_dashes": em_dashes,
         "em_dash_per_500": round(em_dashes * 500 / words, 2) if words else 0,
+        "em_dash_opening_zone": em_dash_opening,
+        "em_dash_body": em_dash_body,
+        "em_dash_body_per_500": round(em_dash_body * 500 / words, 2) if words else 0,
         "exclamations": exclaims,
         "rhythm": rhythm(text),
         "trigrams": trigrams(text),
@@ -2514,7 +2525,9 @@ def main():
                     print(f"  line {h['line']}: {h['item']}")
         if report["banned_openers"]:
             print(f"\nbanned_openers: {report['banned_openers']}")
-        print(f"\nem_dashes: {em_dashes} ({report['em_dash_per_500']} per 500 words; limit 1)")
+        print(f"\nem_dashes: {em_dashes} ({report['em_dash_per_500']} per 500 words; "
+              f"body {report['em_dash_body_per_500']} per 500 after the opening "
+              f"100 characters, {report['em_dash_opening_zone']} in that zone; limit 1 body)")
         print(f"exclamations: {exclaims}")
         r = report["rhythm"]
         print(f"rhythm: {r}")

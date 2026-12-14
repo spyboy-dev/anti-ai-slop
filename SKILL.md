@@ -876,6 +876,59 @@ compositing: translucent text over a known background is
 composited explicitly before the ratio is computed, and a
 ratio with no named background is unmeasured, never assumed.
 
+**Discrimination pattern.** A rate ratio is not a classifier.
+A tell can run several times more often in model text and
+still sort no single document, because the per-document
+distributions overlap: in pre-2020 engineering essays
+against four 2026 models on the same topics, the strongest
+of ten named tells reached AUC 0.80 at a 2.6x rate ratio,
+with 78% of model documents inside the human range, and a
+vocabulary set with an infinite ratio (13 model hits, zero
+human) sat at AUC 0.55. Every tell weight therefore reports
+both numbers where measurement exists: the ratio and the
+separation (AUC, or the share of documents inside the other
+range). A rule matching nothing on either side carries no
+signal; its perfect-looking score is arithmetic, and the
+report counts testable rules, not listed rules. Thresholds
+for what would count as a fingerprint are fixed before the
+count, with corrections appended and dated, never edited
+into the criteria after the numbers exist.
+
+**Context-contamination pattern.** The room writes too.
+Instruction files a host loads by itself (project rules,
+output styles, memory files) swing measured rates further
+than the model or the prompt: one style ban sitting in a
+working directory moved a model's dash rate from 6.10 to
+0.00 per 1,000 words, a larger gap than human against
+machine in the same study, and the contaminated run first
+read as a reversed tell. Any measurement of model output
+records the context that was loaded, walks the directory
+chain for files the host picks up, and keeps contaminated
+runs labeled instead of deleting them. The same fact bounds
+every house filter: it catches deviation from the house
+voice, which is a real job, and proves nothing about
+authorship. An eval run inside a directory carrying the
+skill's own rules measures the rules twice.
+
+**Position pattern.** Where a mark sits is part of its
+meaning. Genre furniture (datelines, bylines, headings,
+sign-offs) carries punctuation the body never chose: in
+2026 chatbot local news, most em dashes sat in the first
+100 characters as datelines, and excluding that zone the
+rate fell from parity with archived stories to a tenth of
+theirs. Count body and furniture separately before judging
+density; the checker reports dashes in the opening zone
+beside the body rate, and the sign class follows the body.
+The same measurement dates the famous tells: across 16
+kinds of writing, pre-ChatGPT humans used the em dash 0.88
+per 1,000 words against 0.14 for five November 2026
+chatbots (4 to 15 times each), a stock opener phrase
+appeared in 0 of 3,987 chatbot texts, and the most named
+banned word in 13 of 3,193. A tell list that still weights
+those at their 2023 rates is expired evidence under the
+tell-expiry pattern, and editing them out of human text
+that carries them naturally is over-correction.
+
 ## Common sense tests
 
 - **Reader model.** Assume a competent reader. Anything they derive

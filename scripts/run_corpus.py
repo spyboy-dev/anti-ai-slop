@@ -83,9 +83,12 @@ def flagged(report):
         "competing_count", 0) >= 2
     qualifier_hit = report.get("rewrite_delta", {}).get(
         "qualifier_change_count", 0) >= 1
+    # Position detection: body em-dash density past the opening
+    # zone. A dateline dash alone never flags (clean fixture).
+    position_hit = report.get("em_dash_body_per_500", 0) > 2
     return (strong > 0 or distributional_hit or academic_hit or refs_hit
             or structural_hit or defensive_hit or compression_hit
-            or glossary_hit or qualifier_hit
+            or glossary_hit or qualifier_hit or position_hit
             or report["slop_density"]["band"] in ("heavy", "saturated"))
 
 

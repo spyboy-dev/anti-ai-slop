@@ -1,6 +1,6 @@
 {
   "schema": "anti-ai-slop-rules/1",
-  "version": "1.23.0",
+  "version": "1.24.0",
   "code_checks": {
     "mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately",
     "findings": [
@@ -74,6 +74,22 @@
   "judge_limit": {
     "basis": "model judges agree with human slop labels at kappa 0.01-0.03, under-flag about fivefold, span extraction precision 0.14 recall 0.11 (Shaib et al., arXiv:2509.19163, rev. 2026-01-24)",
     "rule": "deterministic exit codes gate; model scores steer; severity and confidence stay separate axes"
+  },
+  "discrimination": {
+    "basis": "pre-2020 engineering essays (32 documents) vs four 2026 models on the same topics (120 documents): strongest of ten named tells AUC 0.80 at 2.6x ratio, 78% of model documents inside the human range; infinite-ratio vocabulary set at AUC 0.55; three rules matched nothing on either side",
+    "rule": "report ratio and separation together; a zero-match rule carries no signal and its score is arithmetic; fingerprint thresholds fixed before counting"
+  },
+  "context_contamination": {
+    "basis": "a style ban in an auto-loaded project instruction file moved one model from 6.10 to 0.00 dashes per 1000 words, larger than the human-machine gap in the same study",
+    "rule": "record loaded context in any output measurement; keep contaminated runs labeled; a house filter catches house-voice deviation, not authorship"
+  },
+  "position_checks": {
+    "metrics": [
+      "em_dash_opening_zone",
+      "em_dash_body",
+      "em_dash_body_per_500"
+    ],
+    "rule": "dashes in the first 100 characters (datelines, bylines) count separately; the em_dash_density sign class follows the body rate"
   },
   "base_rate": {
     "basis": "15,594 pre-ChatGPT student essays vs 600 model essays on matched prompts (2026): at least one core sign in 13.4% of student essays vs 15.0% of model essays; two or more distinct core signs in 0.3% vs 2.0%",
@@ -182,8 +198,8 @@
       "weight": "high"
     },
     "em_dash": {
-      "per_model": "collapsed in the newest Claude release (2.92 to 0.015 per 1000 words) while total tells fell about 4%; over-represented only in English in the seven-language corpus",
-      "weight": "model-split, never alone"
+      "per_model": "collapsed in the newest Claude release (2.92 to 0.015 per 1000 words) while total tells fell about 4%; over-represented only in English in the seven-language corpus; reversed by November 2026 across 16 kinds of writing (pre-ChatGPT humans 0.88 per 1000 words vs five chatbots 0.14, 4-15x each; most chatbot dashes in news datelines)",
+      "weight": "reversed in current models, never alone; body rate decides, opening-zone furniture counted separately"
     },
     "lexical_diversity": {
       "per_model": "inverted between 2022 and 2026 generations; current models measure more diverse than matched humans",

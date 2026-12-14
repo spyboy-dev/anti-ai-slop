@@ -1,5 +1,50 @@
 # Changelog
 
+## 1.24.0 (2026-12-14)
+
+- Discrimination pattern: a rate ratio is not a
+  classifier. In pre-2020 engineering essays against four
+  2026 models on the same topics, the strongest of ten
+  named tells reached AUC 0.80 at a 2.6x ratio with 78%
+  of model documents inside the human range, and a
+  vocabulary set with an infinite ratio sat at AUC 0.55.
+  Tell weights report ratio and separation together;
+  zero-match rules carry no signal and testable rules
+  are counted, not listed rules; fingerprint thresholds
+  are fixed before counting.
+- Context-contamination pattern: instruction files a
+  host loads by itself swing measured rates further
+  than the model or the prompt (one style ban moved a
+  model from 6.10 to 0.00 dashes per 1,000 words).
+  Output measurements record loaded context, keep
+  contaminated runs labeled, and a house filter is
+  stated as catching house-voice deviation, not
+  authorship.
+- Position pattern: genre furniture carries punctuation
+  the body never chose. check_slop.py reports em dashes
+  in the opening 100 characters separately
+  (em_dash_opening_zone, em_dash_body,
+  em_dash_body_per_500) and the density sign class
+  follows the body rate, so a dateline dash no longer
+  flags. The same measurement dates the famous tells:
+  pre-ChatGPT humans used the em dash 0.88 per 1,000
+  words against 0.14 for five November 2026 chatbots
+  across 16 kinds of writing, a stock opener appeared
+  in 0 of 3,987 chatbot texts, and the most named
+  banned word in 13 of 3,193. The rule pack records
+  the reversal.
+- Corpus grows to 41 fixtures (position pair: body-dash
+  density flagged, dateline-only fixture at zero sign
+  classes); gates hold at recall 1.0, precision 1.0,
+  zero false positives. Evals grow to 93 cases
+  (discrimination, context contamination, dateline
+  position, expired famous tells). Iteration 24: 382
+  assertions total, new-case 16/16 (self-graded under
+  the self-scorer pattern); position evidence comes
+  from the checker on fixtures. Trigger queries: 66
+  should, 11 should-not. Package and plugin versions
+  synced.
+
 ## 1.23.0 (2026-12-14)
 
 - Qualifier pattern: a qualifier beside a number is part

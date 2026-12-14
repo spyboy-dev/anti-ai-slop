@@ -209,6 +209,16 @@
       "label": "clean",
       "mode": "text",
       "source": "qualifier-source.txt"
+    },
+    {
+      "file": "slop-position-01.txt",
+      "label": "slop",
+      "mode": "text"
+    },
+    {
+      "file": "clean-position-01.txt",
+      "label": "clean",
+      "mode": "text"
     }
   ]
 }
