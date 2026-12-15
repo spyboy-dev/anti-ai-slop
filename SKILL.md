@@ -966,6 +966,28 @@ for what would count as a fingerprint are fixed before the
 count, with corrections appended and dated, never edited
 into the criteria after the numbers exist.
 
+**Banlist-displacement pattern.** Banning a word does not remove
+the habit that produced it; probability mass moves to the nearest
+synonym and the clause skeleton, cadence, and discourse shape stay
+standing. Blocking 8,000 overused phrases during generation cut
+measured quality to 28 of 100 with no diversity control (2026),
+and a weak entropy intervention worsened stylistic divergence by
+240% where a strong one improved it 40.5% (17-model probe study,
+2026): dose decides whether an intervention helps or harms.
+Every ban therefore pairs with the construction that replaces it
+(the finite clause for the participial tail, the direct statement
+for the contrast frame, the dated fact for the vague timing) and
+with a quality check beside the tell count, because a draft can
+score cleaner and read worse. Chat-tuned prose also locks into
+uniform 18 to 22 word sentences; the checker reports that band's
+share and flags concentration at eight or more sentences with
+60% inside it, under the length and register gates. Where the
+collapse enters training is contested (diversity measured falling
+45.4% to 20.8% to 10.8% across post-training stages in open
+pipelines, against base-instruct pairs indistinguishable on
+24 probes in the 17-model study), so the report cites the
+measured shape and never a settled mechanism.
+
 **Context-contamination pattern.** The room writes too.
 Instruction files a host loads by itself (project rules,
 output styles, memory files) swing measured rates further
