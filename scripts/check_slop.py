@@ -449,6 +449,9 @@ def cadence(text):
     if len(lengths) < 4:
         return {"sentences": len(lengths), "note": "too few sentences"}
     band = [17 <= x <= 24 for x in lengths]
+    narrow = [18 <= x <= 22 for x in lengths]
+    narrow_share = round(sum(narrow) / len(narrow), 2)
+    mean_len = round(sum(lengths) / len(lengths), 2)
     run = best = 0
     for b in band:
         run = run + 1 if b else 0
@@ -469,6 +472,9 @@ def cadence(text):
     return {
         "sentences": len(lengths),
         "band_17_24_share": round(sum(band) / len(band), 2),
+        "band_18_22_share": narrow_share,
+        "mean_sentence_words": mean_len,
+        "cadence_concentration": bool(len(lengths) >= 8 and narrow_share >= 0.6),
         "longest_band_run": best,
         "top_sentence_start_share": top_start_share,
         "colon_per_1000": per1000(text.count(":")),
@@ -2384,7 +2390,7 @@ def export_rules():
     """
     pack = {
         "schema": "anti-ai-slop-rules/1",
-        "version": "1.27.0",
+        "version": "1.28.0",
         "code_checks": {"mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately", "findings": [{"rule": "code-peak-complexity", "threshold": "peak function complexity 20 or more"}, {"rule": "code-entrypoint-accumulation", "threshold": "main holds the peak at 20 or more"}, {"rule": "code-complexity-cluster", "threshold": "three or more functions at 20 or more"}], "ratio_rule": "complexity-share ratios dilute when trivial helpers are added and jump at the threshold line; absolutes (peak, counts at 10 and 20, entrypoint) decide, the ratio rides beside them", "basis": "SlopCodeBench dissection 2026: erosion ratio fell 0.82 to 0.49 while peak complexity climbed 18 to 32 with no function split; iterative runs write 20-30% more code at 2x cost, concentrating complexity in the entrypoint"},
         "structural_checks": {"basis": "register-controlled measurement 2026, 10 generated landing pages vs 8 pre-LLM human texts: labeled bullets 53-100% of bullets vs 0-11%, exactly-three lists 6.3-15.9 vs 0-2.0 per 1000 words, longest-run flow 0.19-0.41 vs 0.49-0.73 pooled percentile; 18 documents, demonstration not validation", "metrics": ["labeled_bullet_share with denominator", "fragment_sentence_share", "mean_longest_run_words", "sentences_clearing_10w_run_share", "comma_couplet_headings", "imperative_headings", "opening_identity_stated"], "rule": "shares require absolute counts beside density; under 4 bullets or 6 sentences no signal; first-person and lexical-diversity gaps collapsed under a register-matched baseline, so baselines stay adversarial"},
         "glossary_checks": {"mode": "--glossary GLOSSARY.md; lines of the form - canonical: competing, competing (table rows parse too)", "rule": "one concept keeps one canonical name across docs, comments, strings, and commit messages; competing hits gate because the glossary is the owner rule; a competing term with a real distinction gets its own entry, never a forced rename; quoted text and code stay exempt spans", "sarif_rule": "glossary-competing-term"},
@@ -2396,6 +2402,8 @@ def export_rules():
         "discrimination": {"basis": "pre-2020 engineering essays (32 documents) vs four 2026 models on the same topics (120 documents): strongest of ten named tells AUC 0.80 at 2.6x ratio, 78% of model documents inside the human range; infinite-ratio vocabulary set at AUC 0.55; three rules matched nothing on either side", "rule": "report ratio and separation together; a zero-match rule carries no signal and its score is arithmetic; fingerprint thresholds fixed before counting"},
         "context_contamination": {"basis": "a style ban in an auto-loaded project instruction file moved one model from 6.10 to 0.00 dashes per 1000 words, larger than the human-machine gap in the same study", "rule": "record loaded context in any output measurement; keep contaminated runs labeled; a house filter catches house-voice deviation, not authorship"},
         "skeleton_checks": {"basis": "2,250 pre-2023 human B2B articles vs 10,750 model mirrors on matched briefs (2026): 176 of 203 features structural, grouped-split macro-F1 about 0.97; rarest 1% of structures held 146 human and 2 model texts; single-author preprint, B2B only, brief-generated mirrors", "metrics": ["opening_closing_overlap", "thesis_echo", "vague_timing_count", "outward_link_count", "skeleton_cluster"], "rule": "thesis restated at the close plus vague timing or no outward reference is a skeleton candidate; the conclusion must add a consequence, risk, or next step; abstracts and specs restate on purpose under the register gate"},
+        "cadence_checks": {"basis": "chat-tuned models lock prose into uniform 18 to 22 word sentences while trailing participial clauses run 5.3x and symmetrical contrast 6.3x the human rate (2026 synthesis); diversity collapse across post-training stages measured 45.4% base to 20.8% instruction-tuned to 10.8% preference-optimized in open pipelines, while a 17-model probe study finds base and instruct pairs statistically indistinguishable on its features, so mechanism attribution is contested and the cadence figure stands without it", "metrics": ["band_18_22_share", "mean_sentence_words", "cadence_concentration"], "rule": "eight or more sentences with 60% or more inside 18 to 22 words is cadence concentration, cluster evidence under the length and register gates; manufacturing short and long sentences to break the band is cap-gaming"},
+        "banlist_displacement": {"basis": "blocking 8,000 overused phrases during generation cut measured quality to 28 of 100 with no diversity control (2026); weak entropy regularization worsened stylistic divergence 240% where strong control improved it 40.5% (17-model probe study, 2026)", "rule": "a word ban without a structural replacement displaces probability mass to synonyms and leaves clause skeleton, cadence, and discourse shape standing; intervention dose matters and a weak intervention can worsen the shape it targets; every ban pairs with the construction that replaces it and a quality check beside the tell count"},
         "mention_checks": {"metrics": ["quoted_tell_mentions"], "rule": "a tell quoted or named as a specimen is mention, not use; quoted hits report separately and never count as prose use; unquoted naming is the reader's call"},
         "device_budget_checks": {"classes": ["negation_openers", "contrast_frames", "two_fragment_headings", "colon_reveals", "self_answered_questions"], "budget": "one use per class per 1000 words, minimum one", "rule": "excess of 4 or more across at least two classes is device_over_budget; one deliberate device is voice, the same device stamped across a piece is a template"},
         "position_checks": {"metrics": ["em_dash_opening_zone", "em_dash_body", "em_dash_body_per_500"], "rule": "dashes in the first 100 characters (datelines, bylines) count separately; the em_dash_density sign class follows the body rate"},
