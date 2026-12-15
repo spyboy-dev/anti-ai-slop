@@ -1,5 +1,39 @@
 # Changelog
 
+## 1.28.0 (2026-12-15)
+
+- Banlist-displacement pattern: banning a word moves
+  probability mass to synonyms and leaves clause skeleton,
+  cadence, and discourse shape standing. Blocking 8,000
+  overused phrases during generation cut measured quality
+  to 28 of 100 (2026); a weak entropy intervention worsened
+  stylistic divergence 240% where a strong one improved it
+  40.5% (17-model probe study, 2026). Every ban pairs with
+  its replacement construction and a quality check beside
+  the tell count. Where the voice collapse enters training
+  is contested (diversity 45.4% to 20.8% to 10.8% across
+  post-training stages in open pipelines, against
+  base-instruct pairs indistinguishable on 24 probes), so
+  reports cite measured shape, never a settled mechanism.
+- Cadence concentration: chat-tuned prose locks into
+  uniform 18 to 22 word sentences. check_slop.py reports
+  band_18_22_share and mean_sentence_words; eight or more
+  sentences with 60% inside the band is
+  cadence_concentration, cluster evidence under the length
+  and register gates.
+- Corpus grows to 49 fixtures (cadence pair: eight
+  sentences all inside the band flagged at density 0.0,
+  the varied piece at zero); gates hold at recall 1.0,
+  precision 1.0, zero false positives. Evals grow to 109
+  cases (banlist displacement, cadence concentration,
+  contested mechanism, banlist quality cost). Iteration
+  28: 435 assertions total, new-case 15/15 (self-graded
+  under the self-scorer pattern); cadence evidence comes
+  from the checker on fixtures. Trigger queries: 78
+  should, 11 should-not. The rule pack records the
+  cadence and displacement checks at 1.28.0. Package and
+  plugin versions synced.
+
 ## 1.27.0 (2026-12-15)
 
 - Skeleton pattern: word-level cleaning leaves the
