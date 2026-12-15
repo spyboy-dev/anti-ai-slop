@@ -249,6 +249,16 @@
       "file": "clean-skeleton-01.txt",
       "label": "clean",
       "mode": "text"
+    },
+    {
+      "file": "slop-cadence-01.txt",
+      "label": "slop",
+      "mode": "text"
+    },
+    {
+      "file": "clean-cadence-01.txt",
+      "label": "clean",
+      "mode": "text"
     }
   ]
 }
