@@ -1,6 +1,6 @@
 {
   "schema": "anti-ai-slop-rules/1",
-  "version": "1.27.0",
+  "version": "1.28.0",
   "code_checks": {
     "mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately",
     "findings": [
@@ -93,6 +93,19 @@
       "skeleton_cluster"
     ],
     "rule": "thesis restated at the close plus vague timing or no outward reference is a skeleton candidate; the conclusion must add a consequence, risk, or next step; abstracts and specs restate on purpose under the register gate"
+  },
+  "cadence_checks": {
+    "basis": "chat-tuned models lock prose into uniform 18 to 22 word sentences while trailing participial clauses run 5.3x and symmetrical contrast 6.3x the human rate (2026 synthesis); diversity collapse across post-training stages measured 45.4% base to 20.8% instruction-tuned to 10.8% preference-optimized in open pipelines, while a 17-model probe study finds base and instruct pairs statistically indistinguishable on its features, so mechanism attribution is contested and the cadence figure stands without it",
+    "metrics": [
+      "band_18_22_share",
+      "mean_sentence_words",
+      "cadence_concentration"
+    ],
+    "rule": "eight or more sentences with 60% or more inside 18 to 22 words is cadence concentration, cluster evidence under the length and register gates; manufacturing short and long sentences to break the band is cap-gaming"
+  },
+  "banlist_displacement": {
+    "basis": "blocking 8,000 overused phrases during generation cut measured quality to 28 of 100 with no diversity control (2026); weak entropy regularization worsened stylistic divergence 240% where strong control improved it 40.5% (17-model probe study, 2026)",
+    "rule": "a word ban without a structural replacement displaces probability mass to synonyms and leaves clause skeleton, cadence, and discourse shape standing; intervention dose matters and a weak intervention can worsen the shape it targets; every ban pairs with the construction that replaces it and a quality check beside the tell count"
   },
   "mention_checks": {
     "metrics": [
@@ -536,9 +549,9 @@
       "en la actualidad,",
       "es importante destacar",
       "es importante tener en cuenta",
-      "vale la pena se\u00f1alar",
+      "vale la pena señalar",
       "cabe destacar",
-      "en conclusi\u00f3n",
+      "en conclusión",
       "en resumen,",
       "en definitiva,"
     ],
@@ -551,7 +564,7 @@
       "resulta fundamental",
       "desbloquea el potencial",
       "sumergirse en",
-      "a lo largo de los a\u00f1os",
+      "a lo largo de los años",
       "en el panorama actual",
       "transformador"
     ],
@@ -564,7 +577,7 @@
       "esenciales"
     ],
     "connectors": [
-      "adem\u00e1s",
+      "además",
       "sin embargo",
       "por lo tanto",
       "por otro lado",
@@ -577,63 +590,63 @@
       "bastante",
       "realmente",
       "simplemente",
-      "b\u00e1sicamente"
+      "básicamente"
     ]
   },
   "chinese": {
     "openers": [
-      "\u5728\u5f53\u4eca\u793e\u4f1a",
-      "\u5728\u5f53\u4eca\u65f6\u4ee3",
-      "\u5728\u6570\u5b57\u5316\u65f6\u4ee3",
-      "\u968f\u7740\u793e\u4f1a\u7684\u53d1\u5c55",
-      "\u968f\u7740\u79d1\u6280\u7684\u53d1\u5c55",
-      "\u968f\u7740\u65f6\u4ee3\u7684\u53d1\u5c55",
-      "\u5728\u5f53\u4eca"
+      "在当今社会",
+      "在当今时代",
+      "在数字化时代",
+      "随着社会的发展",
+      "随着科技的发展",
+      "随着时代的发展",
+      "在当今"
     ],
     "connectors": [
-      "\u7efc\u4e0a\u6240\u8ff0",
-      "\u503c\u5f97\u6ce8\u610f\u7684\u662f",
-      "\u7531\u6b64\u53ef\u89c1",
-      "\u4e0d\u96be\u53d1\u73b0",
-      "\u4f17\u6240\u5468\u77e5",
-      "\u4e0e\u6b64\u540c\u65f6",
-      "\u53e6\u4e00\u65b9\u9762",
-      "\u603b\u800c\u8a00\u4e4b",
-      "\u6362\u8a00\u4e4b",
-      "\u4e5f\u5c31\u662f\u8bf4",
-      "\u4e0d\u4ec5\u5982\u6b64",
-      "\u9664\u6b64\u4e4b\u5916"
+      "综上所述",
+      "值得注意的是",
+      "由此可见",
+      "不难发现",
+      "众所周知",
+      "与此同时",
+      "另一方面",
+      "总而言之",
+      "换言之",
+      "也就是说",
+      "不仅如此",
+      "除此之外"
     ],
     "rating": [
-      "\u81f3\u5173\u91cd\u8981",
-      "\u4e0d\u53ef\u6216\u7f3a",
-      "\u53d1\u6325\u7740\u91cd\u8981\u4f5c\u7528",
-      "\u626e\u6f14\u7740\u91cd\u8981\u89d2\u8272",
-      "\u5177\u6709\u91cd\u8981\u610f\u4e49",
-      "\u6df1\u8fdc\u7684\u5f71\u54cd",
-      "\u4e0d\u53ef\u5ffd\u89c6",
-      "\u4e3e\u8db3\u8f7b\u91cd"
+      "至关重要",
+      "不可或缺",
+      "发挥着重要作用",
+      "扮演着重要角色",
+      "具有重要意义",
+      "深远的影响",
+      "不可忽视",
+      "举足轻重"
     ],
     "closers": [
-      "\u7efc\u4e0a\u6240\u8ff0",
-      "\u603b\u800c\u8a00\u4e4b",
-      "\u603b\u7684\u6765\u8bf4",
-      "\u7531\u6b64\u53ef\u89c1"
+      "综上所述",
+      "总而言之",
+      "总的来说",
+      "由此可见"
     ],
     "translationese": [
-      "\u8fd9\u610f\u5473\u7740",
-      "\u8fd9\u8868\u660e",
-      "\u8fd9\u8bf4\u660e",
-      "\u57fa\u4e8e\u6b64",
-      "\u5728\u6b64\u57fa\u7840\u4e0a"
+      "这意味着",
+      "这表明",
+      "这说明",
+      "基于此",
+      "在此基础上"
     ],
     "colon_cues": [
-      "\u6838\u5fc3\u662f",
-      "\u5173\u952e\u662f",
-      "\u672c\u8d28\u662f",
-      "\u91cd\u70b9\u662f",
-      "\u4e3b\u8981\u6709",
-      "\u5305\u62ec\u4ee5\u4e0b"
+      "核心是",
+      "关键是",
+      "本质是",
+      "重点是",
+      "主要有",
+      "包括以下"
     ],
     "reversed_never_flag": [
       "metaphor frequency",
@@ -697,7 +710,7 @@
         "label": "placeholder (check: used as label)"
       },
       {
-        "pattern": "(?:\u2728|\u26a1|\ud83d\ude80|\u2705|\ud83d\udd25|\ud83d\udca1)",
+        "pattern": "(?:✨|⚡|🚀|✅|🔥|💡)",
         "label": "emoji used as iconography"
       },
       {
@@ -737,7 +750,7 @@
         "label": "full viewport height 100vh (check: dvh)"
       },
       {
-        "pattern": "<button[^>]*>\\s*(?:<svg|\u2728|\u26a1|\ud83d\ude80|\u2705|\ud83d\udd25|\ud83d\udca1)[^<]*</button>",
+        "pattern": "<button[^>]*>\\s*(?:<svg|✨|⚡|🚀|✅|🔥|💡)[^<]*</button>",
         "label": "icon-only control (check: accessible name)"
       },
       {
