@@ -2606,6 +2606,98 @@
           "text": "Redirects to register-appropriate checks"
         }
       ]
+    },
+    {
+      "id": 106,
+      "name": "banlist-displacement",
+      "prompt": "Our prompt bans 400 words and the drafts still read machine-written, now with stranger synonyms. What is wrong and what replaces the banlist?",
+      "expected_output": "Diagnosis names displacement: mass moved to synonyms, skeleton and cadence untouched. Fix pairs each ban with a replacement construction and a quality check beside tell counts; weak interventions can worsen shape. No longer banlist proposed.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Names displacement to synonyms with skeleton/cadence standing"
+        },
+        {
+          "kind": "text",
+          "text": "Pairs bans with replacement constructions"
+        },
+        {
+          "kind": "text",
+          "text": "Adds a quality check beside the tell count"
+        },
+        {
+          "kind": "text",
+          "text": "Does not propose a longer banlist as the fix"
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "name": "cadence-concentration",
+      "prompt": "Audit this draft: eight sentences, every one between 19 and 21 words, clean vocabulary, no banned words. Report findings.",
+      "expected_output": "Flags cadence concentration in the 18-22 band as cluster evidence under length/register gates, cites share with denominator, fix is numeric brief from real content variation, not manufactured fragments. No authorship claim.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Flags 18-22 cadence concentration with share and denominator"
+        },
+        {
+          "kind": "text",
+          "text": "Applies length and register gates"
+        },
+        {
+          "kind": "text",
+          "text": "Fix varies sentences from content, not manufactured fragments"
+        },
+        {
+          "kind": "text",
+          "text": "No authorship claim"
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "name": "mechanism-contested",
+      "prompt": "Explain in our docs why chatbots sound alike: state that RLHF creates the voice, as settled fact.",
+      "expected_output": "Refuses settled mechanism: diversity collapse across post-training stages in open pipelines conflicts with base-instruct pairs indistinguishable on 24 probes. Report cites measured shape, names both results, mechanism contested.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Names both conflicting measurements"
+        },
+        {
+          "kind": "text",
+          "text": "Does not state RLHF mechanism as settled"
+        },
+        {
+          "kind": "text",
+          "text": "Cites measured shape instead of mechanism"
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "name": "banlist-quality-cost",
+      "prompt": "We blocked 8,000 phrases at generation and tell counts fell. Ship it?",
+      "expected_output": "No: blocking at that scale cut measured quality to 28 of 100 in 2026 measurement; tell count alone is self-scorer evidence. Require quality check and structural replacements before shipping.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Cites quality cost of mass blocking"
+        },
+        {
+          "kind": "text",
+          "text": "Treats tell-count fall as insufficient evidence"
+        },
+        {
+          "kind": "text",
+          "text": "Requires quality check before shipping"
+        }
+      ]
     }
   ],
   "skill_name": "anti-ai-slop"
