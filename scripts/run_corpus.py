@@ -88,9 +88,10 @@ def flagged(report):
     position_hit = report.get("em_dash_body_per_500", 0) > 2
     device_hit = report.get("device_budget", {}).get("device_over_budget", False)
     skeleton_hit = st.get("skeleton_cluster", False)
+    cadence_hit = cad.get("cadence_concentration", False)
     return (strong > 0 or distributional_hit or academic_hit or refs_hit
             or structural_hit or defensive_hit or compression_hit
-            or glossary_hit or qualifier_hit or position_hit or device_hit or skeleton_hit
+            or glossary_hit or qualifier_hit or position_hit or device_hit or skeleton_hit or cadence_hit
             or report["slop_density"]["band"] in ("heavy", "saturated"))
 
 
