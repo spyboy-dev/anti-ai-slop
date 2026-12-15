@@ -1,0 +1,7 @@
+On 3 March 2026, a new engineer at a 40-person firm spent her first morning locked out of the repository. The invite had gone to a personal address she no longer used.
+
+The fix cost one afternoon. IT moved account creation into the signed-offer step, and the hiring manager now sends the repository invite the same day. The checklist lives in the team handbook (https://example.com/handbook/onboarding).
+
+Two hires joined in April 2026 and both merged a change in week one. The remaining risk is contractor access, which still waits on a separate approval queue. That queue is the next thing to remove, before the June hiring round doubles its load.
+
+The support lead reviews the queue every Friday and publishes the wait times in the same handbook.

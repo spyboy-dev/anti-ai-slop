@@ -1,5 +1,41 @@
 # Changelog
 
+## 1.27.0 (2026-12-15)
+
+- Skeleton pattern: word-level cleaning leaves the
+  arrangement standing. In 2,250 pre-2023 human articles
+  against 10,750 model mirrors on matched briefs, 176 of
+  203 features were structural and the rarest structures
+  held almost only human texts. The cluster is a thesis
+  stated in the opening and restated at the close,
+  section mini-recaps, vague timing where a date exists,
+  and no outward reference. check_slop.py reports
+  opening-closing content overlap, vague-timing count,
+  and outward links; thesis echo plus vague timing or a
+  sealed long piece is skeleton_cluster, a candidate the
+  register gate decides. Abstracts, specs, and incident
+  reports restate on purpose.
+- Mention pattern: a tell quoted or named as a specimen
+  is mention, not use. Counting specimens flags writing
+  about writing for holding up its evidence and inflates
+  any rate measured on text whose subject is the tell.
+  The checker reports quoted tell mentions separately;
+  unquoted naming stays the reader's call.
+- Corpus grows to 47 fixtures (skeleton pair: echo at
+  0.89 overlap with six vague-timing hits and no outward
+  link flagged at density 0.0, the dated piece with a
+  link and a forward close at zero); gates hold at
+  recall 1.0, precision 1.0, zero false positives.
+  Evals grow to 105 cases (skeleton echo, mention versus
+  use, vague timing and sealed text, skeleton register
+  gate). Iteration 27: 420 assertions total, new-case
+  12/12 (self-graded under the self-scorer pattern);
+  skeleton and mention evidence comes from the checker
+  on fixtures. Trigger queries: 75 should, 11 should-not.
+  The rule pack records the skeleton and mention checks
+  at 1.27.0; the export version drift from 1.25.0 is
+  fixed. Package and plugin versions synced.
+
 ## 1.26.0 (2026-12-15)
 
 - Nested-box pattern: a boxed layer earns its border when

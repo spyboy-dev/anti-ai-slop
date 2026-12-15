@@ -153,6 +153,17 @@ Structural:
 - Paragraph-reshuffling immunity: parallel self-contained blocks
   that can swap order without breaking anything. Make each paragraph
   depend on the last, or cut the interchangeable ones.
+- Thesis echo: the conclusion stated in the opening and restated
+  at the close in near-identical terms, with section mini-recaps
+  between. The close adds a consequence, risk, or next step the
+  opening did not carry, or the echo is cut.
+- Vague timing: undated recency where a month and year exist.
+  Date it or cut the timing claim.
+- Sealed text: no outward link, source, or next step in a piece
+  whose genre points outward. Add the reference the reader needs;
+  never invent one to fill the slot.
+- Mention counted as use: a quoted or named tell flagged as prose.
+  Specimens are exempt; only unquoted use counts.
 - Paragraph-closing recaps: sections ending by summarizing what the
   paragraph just said. End on the strongest specific point.
 - Symbolic gloss: narrating what a fact means or represents instead

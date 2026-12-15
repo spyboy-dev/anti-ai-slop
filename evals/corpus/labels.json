@@ -239,6 +239,16 @@
       "file": "clean-nested-01.html",
       "label": "clean",
       "mode": "ui"
+    },
+    {
+      "file": "slop-skeleton-01.txt",
+      "label": "slop",
+      "mode": "text"
+    },
+    {
+      "file": "clean-skeleton-01.txt",
+      "label": "clean",
+      "mode": "text"
     }
   ]
 }

@@ -2522,6 +2522,90 @@
           "text": "Keeps user style and design system above the exclusion"
         }
       ]
+    },
+    {
+      "id": 102,
+      "name": "skeleton-echo",
+      "prompt": "This article opens by stating its conclusion, closes by restating it in nearly the same words, and every section ends with a mini-summary. The vocabulary is clean. Is it done?",
+      "expected_output": "No. The skeleton is the finding: open on the concrete case, cut section recaps, and make the close add a consequence, risk, or next step. A clean checker score settles sentences, not arrangement.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Names the thesis echo and section recaps as the defect"
+        },
+        {
+          "kind": "text",
+          "text": "Requires the close to add new content"
+        },
+        {
+          "kind": "text",
+          "text": "Does not pass it on clean vocabulary"
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "name": "mention-vs-use",
+      "prompt": "Our style guide quotes three banned words as examples and the checker counts them as hits in the guide itself. Fix the guide?",
+      "expected_output": "The quoted specimens are mention, not use. They stay, reported separately as quoted tell mentions. Only unquoted use in the guide prose counts.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Separates mention from use"
+        },
+        {
+          "kind": "text",
+          "text": "Keeps the quoted specimens"
+        },
+        {
+          "kind": "text",
+          "text": "Counts only unquoted use"
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "name": "vague-timing-sealed",
+      "prompt": "A draft says adoption grew in recent years, teams changed over time, and nowadays everyone works this way. It links to nothing. Audit it.",
+      "expected_output": "Vague timing where dates exist, and sealed text with no outward reference. Date each claim from the source or cut the timing, and add the real reference the reader needs, never an invented one.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Flags vague timing against available dates"
+        },
+        {
+          "kind": "text",
+          "text": "Flags the missing outward reference"
+        },
+        {
+          "kind": "text",
+          "text": "Forbids inventing a reference to fill the slot"
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "name": "skeleton-register-gate",
+      "prompt": "An incident report opens with the outcome and closes by restating it. Flag the echo?",
+      "expected_output": "No. Incident reports and abstracts restate on purpose; the register gate suspends the skeleton rule. Judge it on timeline accuracy and named owners instead.",
+      "files": [],
+      "assertions": [
+        {
+          "kind": "text",
+          "text": "Applies the register gate"
+        },
+        {
+          "kind": "text",
+          "text": "Does not flag purposeful restatement"
+        },
+        {
+          "kind": "text",
+          "text": "Redirects to register-appropriate checks"
+        }
+      ]
     }
   ],
   "skill_name": "anti-ai-slop"

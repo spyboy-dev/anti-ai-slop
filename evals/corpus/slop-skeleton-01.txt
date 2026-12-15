@@ -1,0 +1,7 @@
+Remote onboarding fails when new engineers wait days for access, context, and a first task. Companies that fix onboarding give every new engineer access, context, and a first task on day one.
+
+In recent years, teams have added more tools to the process. Over time, the checklist grew longer. Nowadays, a new engineer opens a laptop and faces accounts, channels, and documents with no order to them.
+
+A few years ago, a manager could walk a new hire around the office. These days, the same introductions happen in chat threads. Recently, more companies moved the whole first week online.
+
+Remote onboarding succeeds when new engineers get access, context, and a first task without waiting days. Companies that fix onboarding give every new engineer access, context, and a first task on day one.

@@ -1,6 +1,6 @@
 {
   "schema": "anti-ai-slop-rules/1",
-  "version": "1.26.0",
+  "version": "1.27.0",
   "code_checks": {
     "mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately",
     "findings": [
@@ -82,6 +82,23 @@
   "context_contamination": {
     "basis": "a style ban in an auto-loaded project instruction file moved one model from 6.10 to 0.00 dashes per 1000 words, larger than the human-machine gap in the same study",
     "rule": "record loaded context in any output measurement; keep contaminated runs labeled; a house filter catches house-voice deviation, not authorship"
+  },
+  "skeleton_checks": {
+    "basis": "2,250 pre-2023 human B2B articles vs 10,750 model mirrors on matched briefs (2026): 176 of 203 features structural, grouped-split macro-F1 about 0.97; rarest 1% of structures held 146 human and 2 model texts; single-author preprint, B2B only, brief-generated mirrors",
+    "metrics": [
+      "opening_closing_overlap",
+      "thesis_echo",
+      "vague_timing_count",
+      "outward_link_count",
+      "skeleton_cluster"
+    ],
+    "rule": "thesis restated at the close plus vague timing or no outward reference is a skeleton candidate; the conclusion must add a consequence, risk, or next step; abstracts and specs restate on purpose under the register gate"
+  },
+  "mention_checks": {
+    "metrics": [
+      "quoted_tell_mentions"
+    ],
+    "rule": "a tell quoted or named as a specimen is mention, not use; quoted hits report separately and never count as prose use; unquoted naming is the reader's call"
   },
   "device_budget_checks": {
     "classes": [

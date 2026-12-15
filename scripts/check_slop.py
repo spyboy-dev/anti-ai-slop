@@ -732,12 +732,56 @@ def structural_stats(text):
         first = re.findall(r"[A-Za-z']+", h.lower())
         if first and first[0] in verb_starts:
             imperatives += 1
-    paras = [p.strip() for p in re.split(r"\n\s*\n", text)
+    body = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.S)
+    paras = [p.strip() for p in re.split(r"\n\s*\n", body)
              if p.strip() and not p.strip().startswith("#")]
     opening = paras[0] if paras else ""
     opening_sentences = re.split(r"(?<=[.!?])\s+", opening)[:2]
     identity = any(re.search(r"\b(is|are)\s+(a|an|the)\b", s)
                    for s in opening_sentences)
+    # Skeleton cluster (2026, 2,250 pre-2023 human B2B articles
+    # vs 10,750 model mirrors on matched briefs): structure
+    # features separated the sets far beyond word choice.
+    # Thesis stated first and restated last, vague timing, and
+    # no outward reference travel together. Overlap is content
+    # words shared by first and last paragraph over the smaller
+    # set; a conclusion that adds a consequence, risk, or next
+    # step drops the overlap. Candidate cluster, never a verdict:
+    # abstracts and specs restate on purpose (register gate).
+    stop = {"the","a","an","and","or","of","to","in","is","are","it",
+            "that","this","for","with","as","by","on","be","at","from",
+            "can","will","than","then","so","such","into","over","under"}
+    def content(p):
+        return {w for w in re.findall(r"[a-z][a-z'-]+", p.lower())
+                if w not in stop and len(w) > 2}
+    open_c = content(paras[0]) if paras else set()
+    close_c = content(paras[-1]) if len(paras) > 1 else set()
+    shared = open_c & close_c
+    overlap = (round(len(shared) / min(len(open_c), len(close_c)), 2)
+               if open_c and close_c else 0)
+    thesis_echo = bool(len(paras) >= 4 and len(shared) >= 6
+                       and overlap >= 0.45)
+    vague_timing = len(re.findall(
+        r"\b(in recent years|in recent months|recently|"
+        r"a couple of years ago|a few years ago|years ago|"
+        r"over time|in the past|nowadays|these days|"
+        r"more than ever|increasingly)\b", text, re.I))
+    outward_links = len(re.findall(
+        r"\]\(https?://|https?://|\bdoi:|arXiv:", text))
+    words_total = len(re.findall(r"[A-Za-z']+", text))
+    skeleton_cluster = bool(thesis_echo and (
+        vague_timing >= 2
+        or (outward_links == 0 and words_total >= 150)))
+    # Mention versus use: a tell named or quoted as an example
+    # is evidence about the genre, not use in the prose. Count
+    # quoted tell hits separately so audits of writing about
+    # writing do not flag their own specimens. Diagnostic only;
+    # unquoted naming still needs the reader.
+    quoted = " ".join(re.findall(r'"([^"\n]{1,80})"', text)
+                      + re.findall(r"`([^`\n]{1,80})`", text))
+    mention_hits = sorted({h["item"] for h in
+                           find_hits(quoted, BANNED_WORDS, inflect=True)
+                           + find_hits(quoted, WATCH_WORDS, inflect=True)})
     return {
         "bullets": len(bullets),
         "labeled_bullets": labeled,
@@ -750,7 +794,14 @@ def structural_stats(text):
         "comma_couplet_headings": couplets,
         "imperative_headings": imperatives,
         "opening_identity_stated": identity,
-        "note": "shares need denominators; under 4 bullets or 6 sentences, no signal",
+        "opening_closing_overlap": overlap,
+        "opening_closing_shared_terms": sorted(shared),
+        "thesis_echo": thesis_echo,
+        "vague_timing_count": vague_timing,
+        "outward_link_count": outward_links,
+        "skeleton_cluster": skeleton_cluster,
+        "quoted_tell_mentions": mention_hits,
+        "note": "shares need denominators; under 4 bullets or 6 sentences, no signal; skeleton cluster is a candidate, register gate decides",
     }
 
 
@@ -2333,7 +2384,7 @@ def export_rules():
     """
     pack = {
         "schema": "anti-ai-slop-rules/1",
-        "version": "1.25.0",
+        "version": "1.27.0",
         "code_checks": {"mode": "python files or --code; AST cyclomatic complexity per function, nested functions scored separately", "findings": [{"rule": "code-peak-complexity", "threshold": "peak function complexity 20 or more"}, {"rule": "code-entrypoint-accumulation", "threshold": "main holds the peak at 20 or more"}, {"rule": "code-complexity-cluster", "threshold": "three or more functions at 20 or more"}], "ratio_rule": "complexity-share ratios dilute when trivial helpers are added and jump at the threshold line; absolutes (peak, counts at 10 and 20, entrypoint) decide, the ratio rides beside them", "basis": "SlopCodeBench dissection 2026: erosion ratio fell 0.82 to 0.49 while peak complexity climbed 18 to 32 with no function split; iterative runs write 20-30% more code at 2x cost, concentrating complexity in the entrypoint"},
         "structural_checks": {"basis": "register-controlled measurement 2026, 10 generated landing pages vs 8 pre-LLM human texts: labeled bullets 53-100% of bullets vs 0-11%, exactly-three lists 6.3-15.9 vs 0-2.0 per 1000 words, longest-run flow 0.19-0.41 vs 0.49-0.73 pooled percentile; 18 documents, demonstration not validation", "metrics": ["labeled_bullet_share with denominator", "fragment_sentence_share", "mean_longest_run_words", "sentences_clearing_10w_run_share", "comma_couplet_headings", "imperative_headings", "opening_identity_stated"], "rule": "shares require absolute counts beside density; under 4 bullets or 6 sentences no signal; first-person and lexical-diversity gaps collapsed under a register-matched baseline, so baselines stay adversarial"},
         "glossary_checks": {"mode": "--glossary GLOSSARY.md; lines of the form - canonical: competing, competing (table rows parse too)", "rule": "one concept keeps one canonical name across docs, comments, strings, and commit messages; competing hits gate because the glossary is the owner rule; a competing term with a real distinction gets its own entry, never a forced rename; quoted text and code stay exempt spans", "sarif_rule": "glossary-competing-term"},
@@ -2344,6 +2395,8 @@ def export_rules():
         "judge_limit": {"basis": "model judges agree with human slop labels at kappa 0.01-0.03, under-flag about fivefold, span extraction precision 0.14 recall 0.11 (Shaib et al., arXiv:2509.19163, rev. 2026-01-24)", "rule": "deterministic exit codes gate; model scores steer; severity and confidence stay separate axes"},
         "discrimination": {"basis": "pre-2020 engineering essays (32 documents) vs four 2026 models on the same topics (120 documents): strongest of ten named tells AUC 0.80 at 2.6x ratio, 78% of model documents inside the human range; infinite-ratio vocabulary set at AUC 0.55; three rules matched nothing on either side", "rule": "report ratio and separation together; a zero-match rule carries no signal and its score is arithmetic; fingerprint thresholds fixed before counting"},
         "context_contamination": {"basis": "a style ban in an auto-loaded project instruction file moved one model from 6.10 to 0.00 dashes per 1000 words, larger than the human-machine gap in the same study", "rule": "record loaded context in any output measurement; keep contaminated runs labeled; a house filter catches house-voice deviation, not authorship"},
+        "skeleton_checks": {"basis": "2,250 pre-2023 human B2B articles vs 10,750 model mirrors on matched briefs (2026): 176 of 203 features structural, grouped-split macro-F1 about 0.97; rarest 1% of structures held 146 human and 2 model texts; single-author preprint, B2B only, brief-generated mirrors", "metrics": ["opening_closing_overlap", "thesis_echo", "vague_timing_count", "outward_link_count", "skeleton_cluster"], "rule": "thesis restated at the close plus vague timing or no outward reference is a skeleton candidate; the conclusion must add a consequence, risk, or next step; abstracts and specs restate on purpose under the register gate"},
+        "mention_checks": {"metrics": ["quoted_tell_mentions"], "rule": "a tell quoted or named as a specimen is mention, not use; quoted hits report separately and never count as prose use; unquoted naming is the reader's call"},
         "device_budget_checks": {"classes": ["negation_openers", "contrast_frames", "two_fragment_headings", "colon_reveals", "self_answered_questions"], "budget": "one use per class per 1000 words, minimum one", "rule": "excess of 4 or more across at least two classes is device_over_budget; one deliberate device is voice, the same device stamped across a piece is a template"},
         "position_checks": {"metrics": ["em_dash_opening_zone", "em_dash_body", "em_dash_body_per_500"], "rule": "dashes in the first 100 characters (datelines, bylines) count separately; the em_dash_density sign class follows the body rate"},
         "base_rate": {"basis": "15,594 pre-ChatGPT student essays vs 600 model essays on matched prompts (2026): at least one core sign in 13.4% of student essays vs 15.0% of model essays; two or more distinct core signs in 0.3% vs 2.0%", "rule": "a tell at the matched population's base rate never flags; count distinct sign classes and require lift over the population baseline"},
@@ -2396,6 +2449,8 @@ def export_rules():
                    {"rule": "ghost-card", "threshold": "hairline border under a shadow of 12px blur or more in one rule"}],
                "uniformity_rule": "legal values repeated with no decision are the tell; concentration counts decide, and rhythm, crop, accent coverage, and entrance triples need the rendered pass"},
         "artifact_patterns": [{"pattern": p, "kind": k} for p, k in ARTIFACT_PATTERNS],
+        "nested_box_checks": {"boxed": "class names card/panel/box/tile, or border with rounded, or border with shadow", "rule": "boxed depth of 3 or more is nested-box; the flatten test decides, nested data earns depth"},
+        "placebo_control_checks": {"handlers": ["empty body", "null or undefined return", "log-only body", "return false", "javascript:void(0)"], "rule": "a handler that changes nothing observable is placebo-control; wire it, disable it with a reason, label it a prototype, or remove it"},
     }
     print(json.dumps(pack, indent=2, ensure_ascii=False))
     return 0

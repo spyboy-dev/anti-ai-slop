@@ -166,6 +166,34 @@ piece with a stated takeaway, a tidy ending, and a closing epilogue
 is not a pass. Discourse habits travel together; fixing one leaves
 the fingerprint.
 
+**Skeleton pattern.** Word-level cleaning leaves the arrangement
+standing, and arrangement separates matched human and model
+articles further than vocabulary does (2026: 2,250 pre-2023 human
+articles against 10,750 model mirrors on the same briefs, 176 of
+203 features structural). The cluster: the conclusion stated in
+the opening and restated at the close in near-identical terms,
+mini-recaps closing each section, timing left vague where a date
+exists, and no outward reference to a source, link, or next step.
+Fix the skeleton, not the sentences: open on the concrete case,
+let the conclusion add a consequence, risk, or decision the
+opening did not carry, date what can be dated, and point outward
+where the reader goes next. The checker reports opening-closing
+content overlap, vague-timing count, and outward links; the
+cluster is a candidate, and the register gate decides, because
+abstracts, specs, and incident reports restate on purpose.
+Structural variety across a body of work is part of the same
+pattern: one safe template reused piece after piece is shape
+convergence at corpus scale, whatever each piece scores alone.
+
+**Mention pattern.** A tell named or quoted as a specimen is
+mention, not use. Counting it as use flags writing about writing
+for holding up its own evidence, and the same error inflates any
+rate measured on text whose subject is the tell itself. Quoted
+specimens are exempt spans; the checker reports quoted tell
+mentions separately. Unquoted naming is the reader's call: the
+sentence either uses the construction or points at it, and only
+the pointing kind is exempt.
+
 **Hollow-span pattern.** Some spans are weak because they carry no
 claim at all, not because a claim is buried. Triage every weak span:
 rewordable (a real claim under padding; rewrite it) or hollow (no
@@ -1055,7 +1083,7 @@ verdict bands where they apply.
    first-person and proper-noun density, type-token ratio),
    rhythm statistics, rewrite-drift statistics (contraction,
    question, long-word, and passive-construction rates), and
-   slop density (weighted tells per 1,000 words), cross-language habit counts (not-only-but-also, especially, key-rating, summary formulas), structural shares (labeled-bullet share with its denominator, fragment-sentence share, longest-run statistics, heading-rhetoric candidates, opening identity), a variance-gap verdict (means matched, spread collapsed), academic evidence statistics (citation density, assertive claims with no citation or figure bound in the sentence, significance openers, flattened-evidence candidates, clause-chaining candidates, over-repeated non-term phrases, reporting-verb repeats), offline reference-shape checks (DOI and arXiv identifier shape, ISBN-13 checksum, malformed reference candidates; shape only, resolution is a separate online step the report names), and package extraction from install commands (shape only offline; `--online` also resolves each package against PyPI, npm, or crates.io and weighs age, repository, and downloads, because registry existence alone passes a registered hallucination). With `--online` the checker resolves each DOI and arXiv identifier (Crossref for publisher metadata, OpenAlex for coverage and retraction state, the DOI handle API for existence, the arXiv API for preprints), compares any cited title beside the identifier with the resolved title (0.90 and above verified, 0.75 to 0.90 possible match, below that mismatch), flags year conflicts and retracted works as needs-correction, and reports a failed source by name instead of counting it as fabrication. The density report also carries distinct sign classes for the base-rate judgment. `--export-rules` emits the machine-readable rule pack generated from the checker. For rendered pages, produce the computed-style dump with the shipped producer (`node scripts/dump_styles.mjs <url> > dump.json`, Playwright; any browser tool emitting the documented format works) and run `python3 scripts/render_check.py <dump.json>` at each shipped width. With
+   slop density (weighted tells per 1,000 words), cross-language habit counts (not-only-but-also, especially, key-rating, summary formulas), structural shares (labeled-bullet share with its denominator, fragment-sentence share, longest-run statistics, heading-rhetoric candidates, opening identity, opening-closing overlap with vague-timing and outward-link counts, quoted tell mentions), a variance-gap verdict (means matched, spread collapsed), academic evidence statistics (citation density, assertive claims with no citation or figure bound in the sentence, significance openers, flattened-evidence candidates, clause-chaining candidates, over-repeated non-term phrases, reporting-verb repeats), offline reference-shape checks (DOI and arXiv identifier shape, ISBN-13 checksum, malformed reference candidates; shape only, resolution is a separate online step the report names), and package extraction from install commands (shape only offline; `--online` also resolves each package against PyPI, npm, or crates.io and weighs age, repository, and downloads, because registry existence alone passes a registered hallucination). With `--online` the checker resolves each DOI and arXiv identifier (Crossref for publisher metadata, OpenAlex for coverage and retraction state, the DOI handle API for existence, the arXiv API for preprints), compares any cited title beside the identifier with the resolved title (0.90 and above verified, 0.75 to 0.90 possible match, below that mismatch), flags year conflicts and retracted works as needs-correction, and reports a failed source by name instead of counting it as fabrication. The density report also carries distinct sign classes for the base-rate judgment. `--export-rules` emits the machine-readable rule pack generated from the checker. For rendered pages, produce the computed-style dump with the shipped producer (`node scripts/dump_styles.mjs <url> > dump.json`, Playwright; any browser tool emitting the documented format works) and run `python3 scripts/render_check.py <dump.json>` at each shipped width. With
    `--voice-sample <file>` the checker also reports a
    per-author profile deviation: the draft's rates against
    the sample's own spread, metric by metric, with the
