@@ -1,0 +1,7 @@
+The deploy failed at 02:14. Nobody noticed for an hour.
+
+Marta found it when the morning report came up empty, traced it to a renamed bucket, and fixed the config in one commit. The retry finished before standup.
+
+What still worries me: the alert fired into a channel nobody reads on weekends. That channel now pages the on-call phone instead, and we tested the page twice, once at noon and once at 23:40, because a test nobody hears proves nothing.
+
+Next is the same check for the billing export. It shares the bucket naming, so it probably shares the bug.
