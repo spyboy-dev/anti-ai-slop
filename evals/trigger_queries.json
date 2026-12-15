@@ -88,6 +88,9 @@
     "Nobody recorded why these animations exist, check the motion",
     "The article says the same thing at the start and the end, audit the structure",
     "Our style guide got flagged for the banned words it quotes as examples",
-    "This draft has no dates and links to nothing, check it"
+    "This draft has no dates and links to nothing, check it",
+    "Our banlist made the writing worse, diagnose why",
+    "Every sentence is about twenty words, audit the cadence",
+    "Blocking phrases tanked quality, check the tradeoff"
   ]
 }
